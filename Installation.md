@@ -23,8 +23,7 @@ Node.js supports. The following platforms are documented:
 - **Linux** (any distribution with systemd or PM2)
 - **Windows** (Windows 10/11 or Windows Server 2019+)
 
-macOS is not documented but should work. Open an issue if you encounter
-platform-specific problems.
+**macOS** is not documented separately but follows the same steps as Linux — use the [Backend setup — Linux](Backend-Linux) guide and manage the process with PM2 or launchd. Open an issue if you encounter platform-specific problems.
 
 ## Installation steps
 
