@@ -1,0 +1,51 @@
+# Backup and recovery
+
+## What to back up
+
+The only persistent state LoreBridge creates is the **identity file** in the
+data directory (`<DATA_DIR>`). This file contains the secret used to sign and
+verify all pairing tokens.
+
+Back up the entire data directory. It is small (a single JSON file) and rarely
+changes.
+
+## Why it matters
+
+If the identity file is lost:
+
+- All existing pairing tokens become invalid
+- The Foundry module, Codex, Claude Desktop, and any other paired client must
+  all pair again with new tokens
+- The backend will generate a new identity on next start
+
+## Backup approach
+
+Include `<DATA_DIR>` in whatever backup solution you use for your Foundry data.
+If you already back up your Foundry `Data` directory, add the LoreBridge data
+directory to the same job.
+
+Restrict read access to the data directory to the user that runs the backend:
+
+**Linux:**
+
+```bash
+chmod 700 <DATA_DIR>
+```
+
+**Windows:**
+
+Use folder properties to limit access to the service account only.
+
+## Emergency token invalidation
+
+If a token is compromised, the only way to invalidate it is to rotate the
+backend identity, which invalidates **all** tokens:
+
+1. Back up the current data directory.
+2. Delete or rename the identity file inside `<DATA_DIR>`.
+3. Restart the backend. It will generate a new identity.
+4. Re-pair the Foundry module and every AI client with fresh tokens.
+
+Individual token revocation is not yet supported. See the
+[roadmap](https://github.com/Jonwh25/lorebridge/blob/main/ROADMAP.md) for
+planned improvements.
