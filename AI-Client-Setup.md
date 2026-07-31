@@ -127,6 +127,7 @@ enabled_tools = [
   "list_compendiums",
   "search_compendium",
   "get_compendium_entry",
+  "propose_journal_update",
 ]
 default_tools_approval_mode = "auto"
 ```
@@ -145,13 +146,14 @@ With the Foundry world open in a GM browser, ask your AI client:
 - "What items is [character name] carrying?"
 - "What happened in session 5?"
 - "Find the Fireball spell in the compendium."
+- "Propose an update to the [journal page name] page to add a summary of last session."
 
 The client should call the appropriate LoreBridge tool and return results from
 your live world.
 
 ---
 
-## Available tools (v0.5.0)
+## Available tools (v0.6.0)
 
 | Tool | Description |
 | --- | --- |
@@ -173,6 +175,7 @@ your live world.
 | `list_compendiums` | Available compendium packs with document type and entry count |
 | `search_compendium` | Search compendium indexes by entry name |
 | `get_compendium_entry` | A specific compendium entry by pack and entry ID |
+| `propose_journal_update` | Propose a journal page content change; returns a preview and a single-use GM approval token |
 
 All tools accept an optional `mode` parameter (`"gm"` or `"player"`). In player
 mode, results are filtered to documents with Observer or higher world-level
