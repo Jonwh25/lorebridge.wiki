@@ -34,7 +34,17 @@ chmod 700 <DATA_DIR>
 
 **Windows:**
 
-Use folder properties to limit access to the service account only.
+LoreBridge automatically applies a restrictive ACL to the data directory and
+identity file on first run using `icacls`, removing inherited permissions and
+granting access only to the current user. You can verify this in folder
+properties — only your account should be listed under Security.
+
+If the automatic step fails (a warning is printed to the console), restrict
+access manually:
+
+```powershell
+icacls "<DATA_DIR>" /inheritance:r /grant:r "$env:USERNAME:(OI)(CI)F"
+```
 
 ## Emergency token invalidation
 
