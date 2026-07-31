@@ -1,0 +1,107 @@
+# Using LoreBridge with Your AI
+
+Once LoreBridge is connected, your AI client can answer questions, look things up, write content, and propose journal updates — all using the live content from your Foundry world.
+
+This page shows real examples of how to get the most out of it at every stage of your game.
+
+---
+
+## Session prep
+
+These are the questions you'd normally spend 20 minutes digging through notes to answer. Ask them while you're getting ready for the session.
+
+**Get a full briefing on an NPC**
+> *"Tell me everything about Strahd. Personality, goals, what he wants from the players, and where things stand after last session."*
+
+**Catch up on the story so far**
+> *"Summarize the last four sessions in a few bullet points. Focus on what the players discovered, who they made enemies of, and what they still haven't followed up on."*
+
+**Preview a location before they arrive**
+> *"The party is heading to the Village of Barovia tonight. What do I have in my journals about it — layout, key NPCs, any notes I've written about mood or secrets?"*
+
+**Find a thing you half-remember writing**
+> *"I wrote something about a hidden passage in the basement of the Death House. Can you find it?"*
+
+**Check party readiness**
+> *"What level is the party, and what are they carrying? I want to know if they have anything that could hurt Strahd before we start."*
+
+---
+
+## Mid-session lookups
+
+These work best when you're at the table and a player does something you didn't expect.
+
+**Quick lore lookup**
+> *"The players just found a symbol carved above the door. It looks like a sun with an eye in the center. Search my journals for anything matching that."*
+
+**NPC details on the fly**
+> *"Remind me who Ismark Kolyanovich is. Relationship to Ireena, personality, what he's asked the players to do."*
+
+**Scene context**
+> *"What's currently active in the Amber Temple scene? Any notes I've pinned to the map?"*
+
+**Check what the party knows**
+> *"Have the players encountered Kasimir Velikov before? What do my journals say happened?"*
+
+**Cross-reference a clue**
+> *"A player just said their character remembers hearing the name 'Argynvostholt' from someone in Vallaki. Search everything — journals, actors, scenes — and tell me what I have on it."*
+
+---
+
+## Generating content
+
+LoreBridge can ask the AI to write new content using your world as context. The AI reads your existing notes before it writes, so the output fits what you've already established.
+
+**Room descriptions (read-aloud boxed text)**
+> *"Write me a gothic, atmospheric description of the entrance hall of Castle Ravenloft. Use whatever is in my journal about the layout and mood. Keep it to about three sentences for reading aloud."*
+
+> *"Give me a short, eerie description of the Amber Temple's main chamber. Players are entering for the first time. Heroic tone, medium length."*
+
+**NPC dialogue prompts**
+> *"I need something for Strahd to say when he first addresses the players at dinner. He's cordial but menacing. Three or four lines."*
+
+**Session hooks**
+> *"Based on where the players left things last session, suggest three possible ways to open tonight. Give me a hook for each one."*
+
+---
+
+## Updating your journals
+
+When you want the AI to actually write something into your Foundry world, use a `propose_journal_update` request. The AI prepares the change, and a dialog appears in Foundry showing you exactly what will be added or changed. Nothing happens until you click **Approve**.
+
+**Adding notes after the session**
+> *"Update my Blue Water Inn journal page. Add a note that the players burned down the kitchen during the fight with the werewolf and are now banned from the common room. Append it under a new heading called 'Player History'."*
+
+**Refining NPC descriptions**
+> *"The Strahd actor description is pretty bare. Update it with the personality notes from my Strahd journal page — his obsession with Ireena, his boredom with immortality, his respect for strong adversaries. Keep the existing text and add to it."*
+
+**Writing new content into an existing journal**
+> *"I want to add a new section to my Castle Ravenloft journal called 'The Chapel'. Write a paragraph describing a ruined chapel where the players can see traces of a wedding ceremony that went horribly wrong. Gothic tone."*
+
+When the AI proposes a change you don't want, click **Reject** and tell it what to do differently. The token expires in five minutes either way, so nothing is ever written without your say-so.
+
+---
+
+## Tips
+
+**Give it context when you need precision.** The AI reads your world, but a little direction helps.
+> *"Focus on what I've written in my journals, not general knowledge about the published module."*
+
+**Ask follow-up questions.** LoreBridge keeps the conversation going.
+> *"Good. Now look at the session logs and tell me the last time the players interacted with him."*
+
+**Use it to catch inconsistencies.**
+> *"I've described Ireena's eye color as both blue and green in different journals. Can you find both references?"*
+
+**Scope your questions to what matters.**
+> *"Just give me the NPCs in Vallaki, not every actor in the world."*
+
+---
+
+## What LoreBridge can't do yet
+
+- It can't access content that isn't in your Foundry world (it doesn't browse the web or know the published module text unless you've copied it in)
+- It can't modify actors, scenes, or anything other than journal pages in the current version — only `propose_journal_update` triggers the approval flow
+- It can't push changes without your explicit approval — every write requires a GM click in Foundry
+
+These limitations are intentional. LoreBridge is designed so the GM stays in control of every change to the world.

@@ -4,6 +4,10 @@ Welcome to the LoreBridge documentation. LoreBridge is a secure, GM-controlled
 bridge that lets an AI assistant retrieve live campaign information from a loaded
 Foundry Virtual Tabletop world.
 
+## Using LoreBridge
+
+- [Using LoreBridge with your AI](Using-LoreBridge) — example prompts for session prep, mid-session lookups, content generation, and journal updates
+
 ## Installation
 
 - [Installation overview](Installation) — start here
