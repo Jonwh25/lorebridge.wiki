@@ -114,6 +114,12 @@ enabled_tools = [
   "get_journal_page",
   "search_actors",
   "get_actor",
+  "search_scenes",
+  "get_scene",
+  "get_active_scene",
+  "resolve_uuid",
+  "search_campaign",
+  "get_related_documents",
 ]
 default_tools_approval_mode = "auto"
 ```

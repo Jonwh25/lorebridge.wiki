@@ -62,7 +62,10 @@ module.exports = {
         LOREBRIDGE_PORT: "3210",
         LOREBRIDGE_PAIRING_ENABLED: "true",
         LOREBRIDGE_PAIRING_TTL_SECONDS: "300",
-        LOREBRIDGE_DATA_DIR: "<DATA_DIR>"
+        LOREBRIDGE_DATA_DIR: "<DATA_DIR>",
+        // Optional — enables AI generation. Set one key only.
+        // ANTHROPIC_API_KEY: "sk-ant-...",
+        // OPENAI_API_KEY: "sk-...",
       }
     }
   ]
@@ -107,6 +110,9 @@ Environment=LOREBRIDGE_PORT=3210
 Environment=LOREBRIDGE_PAIRING_ENABLED=true
 Environment=LOREBRIDGE_PAIRING_TTL_SECONDS=300
 Environment=LOREBRIDGE_DATA_DIR=<DATA_DIR>
+# Optional — enables AI generation. Uncomment one line only.
+# Environment=ANTHROPIC_API_KEY=sk-ant-...
+# Environment=OPENAI_API_KEY=sk-...
 
 [Install]
 WantedBy=multi-user.target
@@ -132,7 +138,7 @@ Expected response:
 {
   "status": "ok",
   "service": "lorebridge-backend",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "pairingEnabled": true
 }
 ```

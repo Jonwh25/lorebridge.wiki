@@ -21,6 +21,7 @@ Foundry Virtual Tabletop world.
 - [Pairing the Foundry module](Foundry-Pairing)
 - [Connecting an AI client](AI-Client-Setup)
 - [Environment variables](Environment-Variables)
+- [AI provider setup](Provider-Setup)
 
 ## Operations
 
