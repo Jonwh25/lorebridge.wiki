@@ -120,6 +120,13 @@ enabled_tools = [
   "resolve_uuid",
   "search_campaign",
   "get_related_documents",
+  "search_items",
+  "get_actor_inventory",
+  "search_session_logs",
+  "get_session_log",
+  "list_compendiums",
+  "search_compendium",
+  "get_compendium_entry",
 ]
 default_tools_approval_mode = "auto"
 ```
@@ -135,6 +142,38 @@ With the Foundry world open in a GM browser, ask your AI client:
 - "How many actors, scenes, and journals are in the loaded world?"
 - "Search my Foundry journals for [a location in your world]."
 - "Search for NPCs named [a character in your world]."
+- "What items is [character name] carrying?"
+- "What happened in session 5?"
+- "Find the Fireball spell in the compendium."
 
 The client should call the appropriate LoreBridge tool and return results from
 your live world.
+
+---
+
+## Available tools (v0.5.0)
+
+| Tool | Description |
+| --- | --- |
+| `get_world_summary` | World identity, game system, and document counts |
+| `search_journals` | Full-text search across journal names, page names, and page content |
+| `get_journal_page` | Retrieve one journal page by ID |
+| `search_actors` | Search actors by name or description |
+| `get_actor` | Identity and descriptive information for one actor |
+| `search_scenes` | Search scenes by name |
+| `get_scene` | One scene with linked journal, map notes, and placed tokens |
+| `get_active_scene` | The scene currently viewed by the GM |
+| `resolve_uuid` | Resolve any Foundry UUID to a normalized document |
+| `search_campaign` | Cross-type search across actors, journals, and scenes |
+| `get_related_documents` | Documents directly related to a UUID, one hop away |
+| `search_items` | Search world items by name or description |
+| `get_actor_inventory` | All items carried by a named actor |
+| `search_session_logs` | Keyword search across session log journal pages |
+| `get_session_log` | Full text of one session log page |
+| `list_compendiums` | Available compendium packs with document type and entry count |
+| `search_compendium` | Search compendium indexes by entry name |
+| `get_compendium_entry` | A specific compendium entry by pack and entry ID |
+
+All tools accept an optional `mode` parameter (`"gm"` or `"player"`). In player
+mode, results are filtered to documents with Observer or higher world-level
+ownership.
