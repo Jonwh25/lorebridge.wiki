@@ -14,13 +14,18 @@ All LoreBridge backend configuration is provided through environment variables.
 
 ## AI provider variables (optional)
 
-Setting either variable enables the AI generation feature. Anthropic is used
-when both are set.
+Setting any one of these enables the AI generation feature. When multiple
+providers are configured, Anthropic takes priority over OpenAI, which takes
+priority over Ollama.
 
 | Variable | Description |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | Anthropic API key. Enables `generateBoxedText` using `claude-haiku-4-5`. |
-| `OPENAI_API_KEY` | OpenAI API key. Used as a fallback when no Anthropic key is set. Enables generation using `gpt-4o-mini`. |
+| `ANTHROPIC_API_KEY` | Anthropic API key. Enables generation using `claude-haiku-4-5-20251001`. |
+| `OPENAI_API_KEY` | OpenAI API key (or any non-empty value for local servers). Enables generation using `gpt-4o-mini`. |
+| `OPENAI_BASE_URL` | Base URL for an OpenAI-compatible endpoint, **including `/v1`** (e.g. `http://localhost:1234/v1`). When set, requests go to this server instead of `api.openai.com`. |
+| `OPENAI_MODEL` | Model to use with the OpenAI provider. Overrides the default `gpt-4o-mini`. |
+| `OLLAMA_BASE_URL` | Base URL of a running Ollama instance (e.g. `http://localhost:11434`). When set with no Anthropic or OpenAI key, Ollama is used for generation. |
+| `OLLAMA_MODEL` | Model to use with Ollama. Overrides the default `llama3.2`. |
 
 These values are read at startup, cached, and **never** returned by any API
 endpoint or logged. See [Provider setup](Provider-Setup) for full instructions.

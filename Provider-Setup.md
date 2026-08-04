@@ -1,35 +1,36 @@
 # AI provider setup
 
-Configuring a provider enables the `generateBoxedText` feature, which lets a
-GM generate read-aloud boxed text from a selected journal page or scene without
-modifying any Foundry document.
+Configuring a provider enables AI generation features inside Foundry — boxed
+text, NPC profiles, session recaps, encounter suggestions, and more — and
+powers the `/lb` chat commands and in-sheet buttons.
 
 Provider credentials are **never** stored in Foundry settings or returned by
 any API. They are set as environment variables on the backend only.
 
 ## Supported providers
 
-| Provider | Variable | Model used |
+| Provider | How to enable | Default model |
 | --- | --- | --- |
-| Anthropic | `ANTHROPIC_API_KEY` | `claude-haiku-4-5-20251001` |
-| OpenAI | `OPENAI_API_KEY` | `gpt-4o-mini` |
+| Anthropic (Claude) | Set `ANTHROPIC_API_KEY` | `claude-haiku-4-5-20251001` |
+| OpenAI | Set `OPENAI_API_KEY` | `gpt-4o-mini` |
+| OpenAI-compatible (LM Studio, etc.) | Set `OPENAI_API_KEY` + `OPENAI_BASE_URL` | Configured model |
+| Ollama (local, no key required) | Set `OLLAMA_BASE_URL` | `llama3.2` |
 
-Anthropic is preferred when both keys are set.
+**Priority order:** Anthropic → OpenAI → Ollama. If multiple variables are set,
+the highest-priority provider wins.
 
-## Getting an API key
+---
 
-**Anthropic:** sign in at [console.anthropic.com](https://console.anthropic.com),
-navigate to **API Keys**, and create a new key.
+## Anthropic (Claude)
 
-**OpenAI:** sign in at [platform.openai.com](https://platform.openai.com),
-navigate to **API keys**, and create a new secret key.
+### Get an API key
 
-## Adding the key to your backend
+Sign in at [console.anthropic.com](https://console.anthropic.com), navigate to
+**API Keys**, and create a new key.
 
-### PM2 (Linux)
+### Configure
 
-Edit your PM2 ecosystem config (e.g. `~/lorebridge-backend.config.cjs`) and add
-the key to the `env` block:
+Edit your PM2 ecosystem config (e.g. `~/lorebridge-backend.config.cjs`):
 
 ```javascript
 env: {
@@ -41,32 +42,115 @@ env: {
 }
 ```
 
-Restart the backend:
+Restart:
 
 ```bash
 pm2 restart lorebridge-backend
 pm2 save
 ```
 
-### systemd (Linux)
+---
 
-Edit the service file:
+## OpenAI
+
+### Get an API key
+
+Sign in at [platform.openai.com](https://platform.openai.com), navigate to
+**API keys**, and create a new secret key.
+
+### Configure
+
+```javascript
+env: {
+  LOREBRIDGE_PAIRING_ENABLED: "true",
+  OPENAI_API_KEY: "sk-your-key-here"
+}
+```
+
+To override the default model (`gpt-4o-mini`), add `OPENAI_MODEL`:
+
+```javascript
+env: {
+  LOREBRIDGE_PAIRING_ENABLED: "true",
+  OPENAI_API_KEY: "sk-your-key-here",
+  OPENAI_MODEL: "gpt-4o"
+}
+```
+
+---
+
+## OpenAI-compatible endpoints (LM Studio, text-generation-webui, etc.)
+
+Any server that speaks the OpenAI `/v1/chat/completions` API works. Set
+`OPENAI_BASE_URL` to the full base URL **including `/v1`**:
+
+```javascript
+env: {
+  LOREBRIDGE_PAIRING_ENABLED: "true",
+  OPENAI_API_KEY: "lm-studio",
+  OPENAI_BASE_URL: "http://localhost:1234/v1",
+  OPENAI_MODEL: "mistral-7b-instruct"
+}
+```
+
+`OPENAI_API_KEY` must be set to something (any non-empty value) even if the
+local server does not require authentication — it is sent as the Bearer token.
+
+The provider will report as `"openai"` in the status endpoint.
+
+---
+
+## Ollama (local, no API key required)
+
+Ollama runs models entirely on your own hardware. No internet connection or
+account is needed for generation once Ollama is installed.
+
+### Install Ollama
 
 ```bash
-sudo systemctl edit lorebridge-backend
+curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Add under `[Service]`:
-
-```ini
-Environment=ANTHROPIC_API_KEY=sk-ant-your-key-here
-```
-
-Restart the service:
+This installs Ollama and registers it as a systemd service. Confirm it is
+running:
 
 ```bash
-sudo systemctl restart lorebridge-backend
+systemctl status ollama
 ```
+
+### Pull a model
+
+```bash
+ollama pull llama3.2
+```
+
+This downloads approximately 2 GB. Confirm the model is available:
+
+```bash
+ollama list
+```
+
+**RAM requirements:** `llama3.2` (3B parameters) needs approximately 4 GB of
+free RAM. If RAM is tight, use the smaller `llama3.2:1b` instead (~1.3 GB,
+needs ~2 GB RAM). CPU-only operation works but generation will be slower
+(typically 20–60 seconds per response on modest hardware).
+
+### Configure
+
+```javascript
+env: {
+  LOREBRIDGE_PAIRING_ENABLED: "true",
+  OLLAMA_BASE_URL: "http://localhost:11434",
+  OLLAMA_MODEL: "llama3.2"
+}
+```
+
+`OLLAMA_MODEL` is optional — `llama3.2` is the default. You can use any model
+you have pulled locally (e.g. `mistral`, `gemma3`, `phi4`).
+
+The provider will report as `"ollama"` in the status endpoint.
+
+---
 
 ## Verify the provider is healthy
 
@@ -83,52 +167,27 @@ Expected when configured correctly:
 { "provider": "anthropic", "enabled": true, "healthy": true }
 ```
 
-Expected when no key is set:
+Expected when no provider is configured:
 
 ```json
 { "provider": "none", "enabled": false, "healthy": null }
 ```
 
-`healthy: false` means the key was rejected by the provider. Check that the key
-is correct and has not been revoked.
+`healthy: false` means the provider rejected the request. For cloud providers,
+check that the key is correct and has not been revoked. For Ollama, check that
+the Ollama service is running (`systemctl status ollama`) and the model is
+pulled (`ollama list`).
 
-## Using generateBoxedText
-
-With the provider configured and Foundry open as GM, open the browser console
-and run:
-
-```js
-// Find a journal page
-const results = await LoreBridge.searchJournals({ query: "Tser Falls", limit: 1 });
-const page = await LoreBridge.getJournalPage({
-  journalId: results.results[0].journalId,
-  pageId: results.results[0].matchedPageId,
-});
-
-// Generate boxed text
-const result = await LoreBridge.generateBoxedText({
-  content: page.page.text.plainText.slice(0, 2000),
-  documentName: page.page.name,
-  documentType: "journalPage",
-  sourceId: page.sourceId,
-  sourceName: page.sourceName,
-  tone: "gothic",     // gothic | neutral | heroic | mysterious
-  length: "medium",   // short | medium | long
-  audience: "players" // players | gm
-});
-
-console.log(result.preview);
-```
-
-The preview is returned as a string. Copy it to a chat message or journal note
-manually — LoreBridge does not post to chat or modify documents automatically.
+---
 
 ## Security notes
 
-- The key is read once at startup and held in memory only — it is never written
-  to disk by LoreBridge
-- The `GET /v1/provider/status` endpoint returns `provider`, `enabled`, and
-  `healthy` only — the key itself is never included in any response
+- Provider credentials are read once at startup and held in memory — they are
+  never written to disk by LoreBridge, logged, or returned by any endpoint
+- The `/v1/provider/status` endpoint returns only `provider`, `enabled`, and
+  `healthy` — the key itself is never included
 - Generation requests are authenticated with a pairing token; unauthenticated
   requests are rejected before the provider is called
 - Content sent to the provider is bounded at 4000 characters per request
+- For Ollama, all traffic stays on your local machine — no data leaves your
+  network

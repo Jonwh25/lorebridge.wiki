@@ -38,6 +38,11 @@ Foundry Virtual Tabletop world.
 
 - [Building and validating the monorepo](Developer-Guide)
 
+## Milestone release notes
+
+- [Milestone 11 — Extensibility & Configuration](Milestone-11-Extensibility-and-Configuration) (v0.11.0)
+- [Milestone 10 — MCP Tool Expansion](Milestone-10-MCP-Tool-Expansion) (v0.10.0)
+
 ## Repository links
 
 - [Source code](https://github.com/Jonwh25/lorebridge)
