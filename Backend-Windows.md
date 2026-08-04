@@ -59,7 +59,21 @@ module.exports = {
         LOREBRIDGE_PORT: "3210",
         LOREBRIDGE_PAIRING_ENABLED: "true",
         LOREBRIDGE_PAIRING_TTL_SECONDS: "300",
-        LOREBRIDGE_DATA_DIR: "<DATA_DIR>"
+        LOREBRIDGE_DATA_DIR: "<DATA_DIR>",
+
+        // AI provider — uncomment one block:
+        //
+        // Anthropic (highest priority):
+        // ANTHROPIC_API_KEY: "sk-ant-...",
+        //
+        // OpenAI or OpenAI-compatible endpoint:
+        // OPENAI_API_KEY: "sk-...",
+        // OPENAI_BASE_URL: "http://localhost:1234/v1",
+        // OPENAI_MODEL: "gpt-4o",
+        //
+        // Ollama (local, no key required):
+        // OLLAMA_BASE_URL: "http://localhost:11434",
+        // OLLAMA_MODEL: "llama3.2",
       }
     }
   ]
@@ -102,6 +116,21 @@ set LOREBRIDGE_PORT=3210
 set LOREBRIDGE_PAIRING_ENABLED=true
 set LOREBRIDGE_PAIRING_TTL_SECONDS=300
 set LOREBRIDGE_DATA_DIR=<DATA_DIR>
+
+rem AI provider — uncomment one block:
+rem
+rem Anthropic:
+rem set ANTHROPIC_API_KEY=sk-ant-...
+rem
+rem OpenAI or compatible endpoint:
+rem set OPENAI_API_KEY=sk-...
+rem set OPENAI_BASE_URL=http://localhost:1234/v1
+rem set OPENAI_MODEL=gpt-4o
+rem
+rem Ollama:
+rem set OLLAMA_BASE_URL=http://localhost:11434
+rem set OLLAMA_MODEL=llama3.2
+
 node "<LOREBRIDGE_DIR>\packages\backend\dist\server.js"
 ```
 
@@ -118,7 +147,7 @@ Expected response:
 ```
 status          : ok
 service         : lorebridge-backend
-version         : 0.2.0
+version         : 0.11.0
 pairingEnabled  : True
 ```
 
@@ -127,4 +156,5 @@ pairingEnabled  : True
 Configure a reverse proxy to publish the backend over HTTPS:
 [IIS](Reverse-Proxy-IIS) · [Caddy](Reverse-Proxy-Caddy) · [Nginx](Reverse-Proxy-Nginx)
 
-See [Environment variables](Environment-Variables) for all configuration options.
+See [Environment variables](Environment-Variables) for all configuration options
+and [Provider setup](Provider-Setup) for AI provider configuration details.

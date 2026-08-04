@@ -1,14 +1,18 @@
-# Using LoreBridge with Your AI
+# Using LoreBridge with your AI
 
-Once LoreBridge is connected, your AI client can answer questions, look things up, write content, and propose journal updates — all using the live content from your Foundry world.
+Once LoreBridge is connected, your AI client can answer questions, look things
+up, write content, roll dice, and propose journal updates — all using the live
+content from your Foundry world.
 
-This page shows real examples of how to get the most out of it at every stage of your game.
+This page shows real examples of how to get the most out of it at every stage
+of your game.
 
 ---
 
 ## Session prep
 
-These are the questions you'd normally spend 20 minutes digging through notes to answer. Ask them while you're getting ready for the session.
+These are the questions you'd normally spend 20 minutes digging through notes
+to answer. Ask them while you're getting ready for the session.
 
 **Get a full briefing on an NPC**
 > *"Tell me everything about Strahd. Personality, goals, what he wants from the players, and where things stand after last session."*
@@ -29,7 +33,8 @@ These are the questions you'd normally spend 20 minutes digging through notes to
 
 ## Mid-session lookups
 
-These work best when you're at the table and a player does something you didn't expect.
+These work best when you're at the table and a player does something you didn't
+expect.
 
 **Quick lore lookup**
 > *"The players just found a symbol carved above the door. It looks like a sun with an eye in the center. Search my journals for anything matching that."*
@@ -48,9 +53,32 @@ These work best when you're at the table and a player does something you didn't 
 
 ---
 
+## Combat and dice
+
+**Check initiative and turn order**
+> *"What's the current initiative order? Whose turn is it?"*
+
+**Look up a combatant**
+> *"Who's the goblin boss in this fight? What's his HP and AC?"*
+
+**Roll dice**
+> *"Roll initiative for a group of four goblins."*
+
+> *"Roll 4d6 and drop the lowest four times for ability scores."*
+
+> *"Roll a DC 15 Perception check using a +4 modifier."*
+
+Dice are rolled by Foundry itself using its native formula engine, so results
+are consistent with what your players see at the table.
+
+---
+
 ## Generating content
 
-LoreBridge can ask the AI to write new content using your world as context. The AI reads your existing notes before it writes, so the output fits what you've already established.
+LoreBridge can ask the AI to write new content using your world as context. The
+AI reads your existing notes before it writes, so the output fits what you've
+already established. Requires an AI provider configured on the backend — see
+[Provider setup](Provider-Setup).
 
 **Room descriptions (read-aloud boxed text)**
 > *"Write me a gothic, atmospheric description of the entrance hall of Castle Ravenloft. Use whatever is in my journal about the layout and mood. Keep it to about three sentences for reading aloud."*
@@ -63,11 +91,41 @@ LoreBridge can ask the AI to write new content using your world as context. The 
 **Session hooks**
 > *"Based on where the players left things last session, suggest three possible ways to open tonight. Give me a hook for each one."*
 
+**Roll tables**
+> *"Generate a loot table with 10 entries for a level 5 dungeon. Gothic atmosphere."*
+
+> *"Create a d8 table of rumors the players might hear in a seedy tavern."*
+
+The AI generates the table and sends an approval request to Foundry. A dialog
+appears showing all the entries — click **Approve** to create the RollTable
+document in your world.
+
+---
+
+## Custom macro tools
+
+If your GM has set up custom LoreBridge macro tools, you can ask the AI to use
+them. See [Macro Tools](Macro-Tools) for how to create them.
+
+**Discover what tools are available**
+> *"What custom tools do you have access to in this world?"*
+
+**Use a custom tool**
+> *"Use the random_encounter tool. The party is in a forest at level 6."*
+
+> *"Run the faction_standing tool for the Harpers."*
+
 ---
 
 ## Updating your journals
 
-When you want the AI to actually write something into your Foundry world, use a `propose_journal_update` request. The AI prepares the change, and a dialog appears in Foundry showing you exactly what will be added or changed. Nothing happens until you click **Approve**.
+When you want the AI to actually write something into your Foundry world, use a
+`propose_journal_update` request. The AI prepares the change, and a dialog
+appears in Foundry showing you exactly what will be added or changed. Nothing
+happens until you click **Approve**.
+
+Requires **Enable AI-Proposed Writes** to be turned on in the module's Feature
+Settings.
 
 **Adding notes after the session**
 > *"Update my Blue Water Inn journal page. Add a note that the players burned down the kitchen during the fight with the werewolf and are now banned from the common room. Append it under a new heading called 'Player History'."*
@@ -78,13 +136,16 @@ When you want the AI to actually write something into your Foundry world, use a 
 **Writing new content into an existing journal**
 > *"I want to add a new section to my Castle Ravenloft journal called 'The Chapel'. Write a paragraph describing a ruined chapel where the players can see traces of a wedding ceremony that went horribly wrong. Gothic tone."*
 
-When the AI proposes a change you don't want, click **Reject** and tell it what to do differently. The token expires in five minutes either way, so nothing is ever written without your say-so.
+When the AI proposes a change you don't want, click **Reject** and tell it what
+to do differently. The token expires in five minutes either way, so nothing is
+ever written without your say-so.
 
 ---
 
 ## Tips
 
-**Give it context when you need precision.** The AI reads your world, but a little direction helps.
+**Give it context when you need precision.** The AI reads your world, but a
+little direction helps.
 > *"Focus on what I've written in my journals, not general knowledge about the published module."*
 
 **Ask follow-up questions.** LoreBridge keeps the conversation going.
@@ -95,13 +156,3 @@ When the AI proposes a change you don't want, click **Reject** and tell it what 
 
 **Scope your questions to what matters.**
 > *"Just give me the NPCs in Vallaki, not every actor in the world."*
-
----
-
-## What LoreBridge can't do yet
-
-- It can't access content that isn't in your Foundry world (it doesn't browse the web or know the published module text unless you've copied it in)
-- It can't modify actors, scenes, or anything other than journal pages in the current version — only `propose_journal_update` triggers the approval flow
-- It can't push changes without your explicit approval — every write requires a GM click in Foundry
-
-These limitations are intentional. LoreBridge is designed so the GM stays in control of every change to the world.

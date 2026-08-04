@@ -6,7 +6,7 @@ Foundry Virtual Tabletop world.
 
 ## Using LoreBridge
 
-- [Using LoreBridge with your AI](Using-LoreBridge) — example prompts for session prep, mid-session lookups, content generation, and journal updates
+- [Using LoreBridge with your AI](Using-LoreBridge) — example prompts for session prep, mid-session lookups, content generation, dice rolling, and journal updates
 
 ## Installation
 
@@ -26,6 +26,7 @@ Foundry Virtual Tabletop world.
 - [Connecting an AI client](AI-Client-Setup)
 - [Environment variables](Environment-Variables)
 - [AI provider setup](Provider-Setup)
+- [Macro Tools](Macro-Tools) — extend LoreBridge with GM-authored Foundry macros
 
 ## Operations
 
@@ -37,11 +38,6 @@ Foundry Virtual Tabletop world.
 ## Developer documentation
 
 - [Building and validating the monorepo](Developer-Guide)
-
-## Milestone release notes
-
-- [Milestone 11 — Extensibility & Configuration](Milestone-11-Extensibility-and-Configuration) (v0.11.0)
-- [Milestone 10 — MCP Tool Expansion](Milestone-10-MCP-Tool-Expansion) (v0.10.0)
 
 ## Repository links
 

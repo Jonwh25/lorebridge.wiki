@@ -73,3 +73,60 @@ The `lorebridge` entry in `claude_desktop_config.json` is not valid.
 - **IIS**: confirm WebSocket Protocol is installed and ARR WebSocket proxying
   is enabled.
 - Check for proxy timeout settings that may be closing idle connections.
+
+## generate_roll_table or propose_journal_update returns "no AI provider configured"
+
+These tools require an AI provider to be set up on the backend. Check the
+provider status:
+
+```bash
+curl -s https://<YOUR_DOMAIN>/lorebridge-api/v1/provider/status \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+```
+
+If `enabled` is `false`, no provider environment variable is set. If `healthy`
+is `false`, the provider rejected the request (bad API key, or the local
+service is not running).
+
+See [Provider setup](Provider-Setup) for configuration instructions.
+
+## propose_journal_update returns "writes are disabled"
+
+**Enable AI-Proposed Writes** is off in the LoreBridge module settings. Open
+**Game Settings → Configure Settings → Module Settings → LoreBridge → Configure
+Features** and toggle it on.
+
+## Ollama is configured but generate_roll_table fails
+
+1. Confirm the Ollama service is running:
+
+   ```bash
+   systemctl status ollama
+   ```
+
+2. Confirm the model is pulled:
+
+   ```bash
+   ollama list
+   ```
+
+   If the model is not listed, pull it: `ollama pull llama3.2`
+
+3. Confirm the `OLLAMA_BASE_URL` in your PM2 or systemd config matches the
+   address Ollama is listening on (default `http://localhost:11434`).
+
+4. Restart the backend after any config change:
+
+   ```bash
+   pm2 restart lorebridge-backend
+   ```
+
+## list_macro_tools returns an empty list
+
+No GM-owned script macros have a valid `loreBridgeTool` declaration. See
+[Macro Tools](Macro-Tools) for how to create one. Confirm:
+
+- The macro is owned by the GM (not a player)
+- The macro type is **Script** (not Chat)
+- The macro body contains `const loreBridgeTool = { name, description, ... }`
+  at the top level with a non-empty `name` and `description`

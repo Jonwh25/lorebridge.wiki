@@ -76,6 +76,28 @@ Fully quit and restart Claude Desktop after saving.
 
 ---
 
+## Configure Claude Code
+
+Claude Code (the CLI) supports MCP servers over HTTP with Bearer token
+authentication. Add the server once with the `mcp add` command:
+
+```bash
+claude mcp add lorebridge \
+  --transport http \
+  --url "https://<YOUR_DOMAIN>/lorebridge-api/mcp" \
+  --header "Authorization: Bearer PASTE_TOKEN_HERE"
+```
+
+Verify the server is connected:
+
+```bash
+claude mcp list
+```
+
+The LoreBridge tools are available in any Claude Code session after this.
+
+---
+
 ## Configure Codex
 
 Store the token as a user environment variable:
@@ -117,6 +139,10 @@ enabled_tools = [
   "search_scenes",
   "get_scene",
   "get_active_scene",
+  "get_combat_state",
+  "roll_dice",
+  "get_chat_messages",
+  "search_assets",
   "resolve_uuid",
   "search_campaign",
   "get_related_documents",
@@ -128,6 +154,9 @@ enabled_tools = [
   "search_compendium",
   "get_compendium_entry",
   "propose_journal_update",
+  "generate_roll_table",
+  "list_macro_tools",
+  "call_macro_tool",
 ]
 default_tools_approval_mode = "auto"
 ```
@@ -146,6 +175,9 @@ With the Foundry world open in a GM browser, ask your AI client:
 - "What items is [character name] carrying?"
 - "What happened in session 5?"
 - "Find the Fireball spell in the compendium."
+- "What's the current initiative order in combat?"
+- "Roll 4d6 and drop the lowest."
+- "What custom tools are available?"
 - "Propose an update to the [journal page name] page to add a summary of last session."
 
 The client should call the appropriate LoreBridge tool and return results from
@@ -153,7 +185,7 @@ your live world.
 
 ---
 
-## Available tools (v0.6.0)
+## Available tools
 
 | Tool | Description |
 | --- | --- |
@@ -165,6 +197,10 @@ your live world.
 | `search_scenes` | Search scenes by name |
 | `get_scene` | One scene with linked journal, map notes, and placed tokens |
 | `get_active_scene` | The scene currently viewed by the GM |
+| `get_combat_state` | Active encounter round, turn, initiative order, and combatants |
+| `roll_dice` | Roll Foundry-native dice formulas (`1d20+5`, `4d6kh3`, etc.) |
+| `get_chat_messages` | Recent Foundry chat history |
+| `search_assets` | Filename search across configured Foundry asset directories |
 | `resolve_uuid` | Resolve any Foundry UUID to a normalized document |
 | `search_campaign` | Cross-type search across actors, journals, and scenes |
 | `get_related_documents` | Documents directly related to a UUID, one hop away |
@@ -175,8 +211,13 @@ your live world.
 | `list_compendiums` | Available compendium packs with document type and entry count |
 | `search_compendium` | Search compendium indexes by entry name |
 | `get_compendium_entry` | A specific compendium entry by pack and entry ID |
-| `propose_journal_update` | Propose a journal page content change; returns a preview and a single-use GM approval token |
+| `propose_journal_update` | Propose a journal page content change; GM sees a preview and must approve before anything is written. Requires **Enable AI-Proposed Writes** to be on in module settings. |
+| `generate_roll_table` | Ask the AI to generate a themed roll table and propose it for creation in Foundry. GM must approve before the RollTable document is created. Requires an AI provider configured on the backend. |
+| `list_macro_tools` | List GM-authored macro tools available as MCP tools |
+| `call_macro_tool` | Execute a GM-authored macro tool by name |
 
-All tools accept an optional `mode` parameter (`"gm"` or `"player"`). In player
-mode, results are filtered to documents with Observer or higher world-level
-ownership.
+All read tools accept an optional `mode` parameter (`"gm"` or `"player"`). In
+player mode, results are filtered to documents with Observer or higher
+world-level ownership.
+
+See [Macro Tools](Macro-Tools) for instructions on creating GM-authored tools.
