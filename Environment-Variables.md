@@ -30,6 +30,22 @@ priority over Ollama.
 These values are read at startup, cached, and **never** returned by any API
 endpoint or logged. See [Provider setup](Provider-Setup) for full instructions.
 
+## GitHub campaign backup variables (optional)
+
+Set these to enable the `/lb backup` and `/lb restore` commands. All five are
+required together — the feature is disabled if any are missing.
+
+| Variable | Description |
+| --- | --- |
+| `GITHUB_TOKEN` | Personal access token with Contents read/write permission on the target repository |
+| `GITHUB_OWNER` | GitHub username or organisation that owns the repository |
+| `GITHUB_REPO` | Repository name |
+| `GITHUB_BRANCH` | Branch to commit backups to (e.g. `main`) |
+| `GITHUB_CAMPAIGN_ROOT` | Path prefix inside the repository (e.g. `campaigns/my-world`). Use `.` for the repo root. |
+
+`GITHUB_TOKEN` is never returned by any API endpoint, logged, or stored in
+Foundry. See [Campaign backups](Campaign-Backups) for full setup instructions.
+
 ## Data directory
 
 The data directory contains the backend's identity file, which holds the secret

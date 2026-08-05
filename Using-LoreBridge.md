@@ -142,6 +142,44 @@ ever written without your say-so.
 
 ---
 
+## Campaign backups
+
+Requires the GitHub backup variables to be set on the backend — see
+[Campaign backups](Campaign-Backups).
+
+**Back up a scene folder to GitHub**
+```
+/lb backup scenes Barovia
+```
+Shows a preview of all files, then commits them to your GitHub repository on
+confirmation.
+
+**Restore scenes from the latest backup**
+```
+/lb restore scenes Barovia
+```
+Shows a preview of what will be created, updated, or skipped before writing
+anything.
+
+**Browse recent backup commits**
+```
+/lb backup commits
+```
+
+**Restore from a specific point in time**
+```
+/lb restore scenes Barovia from a1b2c3d
+```
+
+**Delete a backup from GitHub**
+```
+/lb backup delete scenes Barovia
+```
+Removes all backup files for that folder from GitHub. Scenes in Foundry are
+not affected.
+
+---
+
 ## Tips
 
 **Give it context when you need precision.** The AI reads your world, but a

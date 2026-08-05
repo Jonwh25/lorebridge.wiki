@@ -1,5 +1,11 @@
 # Backup and recovery
 
+> **Looking for campaign backups?** This page covers protecting the LoreBridge
+> backend identity file and tokens. For backing up and restoring your Foundry
+> scenes, journals, and actors to GitHub, see [Campaign backups](Campaign-Backups).
+
+
+
 ## What to back up
 
 The only persistent state LoreBridge creates is the **identity file** in the

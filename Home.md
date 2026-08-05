@@ -28,10 +28,14 @@ Foundry Virtual Tabletop world.
 - [AI provider setup](Provider-Setup)
 - [Macro Tools](Macro-Tools) — extend LoreBridge with GM-authored Foundry macros
 
+## Campaign backups
+
+- [Campaign backups](Campaign-Backups) — back up and restore scenes, journals, actors, and roll tables to a private GitHub repository
+
 ## Operations
 
 - [Updating LoreBridge](Updating)
-- [Backup and recovery](Backup)
+- [Backup and recovery](Backup) — protecting the LoreBridge identity file and tokens
 - [Uninstalling](Uninstalling)
 - [Troubleshooting](Troubleshooting)
 
