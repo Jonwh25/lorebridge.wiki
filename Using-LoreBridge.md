@@ -123,7 +123,7 @@ When you want the AI to actually write something into your Foundry world, use a
 `propose_journal_update` request. The AI prepares the change, and a dialog
 appears in Foundry showing a character-level diff of exactly what will be
 added or changed. Nothing happens until you click **Approve**. A **Rollback**
-button appears after approval if you change your mind — no backup required.
+button appears after approval if you change your mind â€” no backup required.
 
 Requires **Enable AI-Proposed Writes** to be turned on in the module's Feature
 Settings.
