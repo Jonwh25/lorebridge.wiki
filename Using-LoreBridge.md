@@ -121,8 +121,9 @@ them. See [Macro Tools](Macro-Tools) for how to create them.
 
 When you want the AI to actually write something into your Foundry world, use a
 `propose_journal_update` request. The AI prepares the change, and a dialog
-appears in Foundry showing you exactly what will be added or changed. Nothing
-happens until you click **Approve**.
+appears in Foundry showing a character-level diff of exactly what will be
+added or changed. Nothing happens until you click **Approve**. A **Rollback**
+button appears after approval if you change your mind � no backup required.
 
 Requires **Enable AI-Proposed Writes** to be turned on in the module's Feature
 Settings.
@@ -194,3 +195,58 @@ little direction helps.
 
 **Scope your questions to what matters.**
 > *"Just give me the NPCs in Vallaki, not every actor in the world."*
+
+---
+
+## Post-session workflow
+
+After a session, LoreBridge can help you close the loop between what happened
+at the table and what lives in your campaign world.
+
+### Detect new names and places with `/lb cleanup`
+
+```
+/lb cleanup
+/lb cleanup Session 7 - The Crypts
+```
+
+Scans the most recent session log (or the named page) for proper nouns — NPCs,
+locations, factions, items — that don't yet appear in your campaign. A
+resizable review panel lists every candidate with a checkbox. Uncheck anything
+that isn't actually new, then click **Create Stubs** to generate placeholder
+journal pages in a "Session Cleanup" journal for every checked entry.
+
+Use this right after writing up your session notes to make sure nothing
+important slips through without a world entry.
+
+### Generate a player-safe session recap (Party Recap)
+
+The **Party Recap** button (users icon) in session log journal headers
+generates a third-person narrative recap of the session formatted for Discord
+markdown. It automatically excludes any GM-only content from the player version
+— an orange note in the share panel tells you how many hidden entries were left
+out.
+
+From the share panel you can:
+- **Copy to Clipboard** — paste directly into Discord or any messaging app
+- **Download as .md** — save as a file to share elsewhere
+
+### Review a batch of proposed writes
+
+When the AI has proposed multiple journal updates (for example, after a `/lb`
+question that produces several stubs), click **Review Batch** in any approval
+whisper to open the batch panel. Every pending write is listed with its journal
+name, page, and rationale. You can approve or reject each one individually, or
+use **Select All / None** to act on the whole batch at once.
+
+Only one batch panel is open at a time; opening a new one replaces the old.
+
+### Diff preview and rollback
+
+Every write-approval dialog now shows a **character-level diff** instead of
+just the new content. Additions are highlighted in green and removals in red so
+you can see precisely what the AI is changing before you approve.
+
+After approving, a **Rollback** button appears in the result message. Click it
+to revert the page to the version that existed before the AI wrote to it — no
+backup required.

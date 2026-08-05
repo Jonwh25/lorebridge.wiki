@@ -7,6 +7,7 @@ Foundry Virtual Tabletop world.
 ## Using LoreBridge
 
 - [Using LoreBridge with your AI](Using-LoreBridge) â€” example prompts for session prep, mid-session lookups, content generation, dice rolling, and journal updates
+- [Post-session workflow](Using-LoreBridge#post-session-workflow) — entity cleanup, Party Recap, batch approval, diff preview, and rollback
 
 ## Installation
 
