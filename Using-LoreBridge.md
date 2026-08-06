@@ -250,3 +250,72 @@ you can see precisely what the AI is changing before you approve.
 After approving, a **Rollback** button appears in the result message. Click it
 to revert the page to the version that existed before the AI wrote to it — no
 backup required.
+
+---
+
+## Campaign curation and integrity
+
+These tools help you keep a long-running campaign healthy and internally
+consistent. All findings are read-only — nothing is changed without your
+explicit approval.
+
+### Check for broken links with `/lb health`
+
+```
+/lb health
+/lb health full
+```
+
+Scans every journal page, actor, and scene for broken Foundry UUID links and
+empty document stubs. A resizable GM panel lists every finding with the document
+name, location, and issue type. Add `full` for a deeper scan across all
+document types.
+
+Your AI client can also call `check_campaign_health` directly. It returns a
+structured list of findings so the AI can describe what it found and suggest
+which documents to review.
+
+### Audit for contradictions with `/lb audit`
+
+```
+/lb audit
+/lb audit Strahd
+/lb audit Village of Barovia
+```
+
+Asks the AI to read your campaign documents and flag internal contradictions,
+timeline gaps, and inconsistencies in how named entities are described. Every
+finding includes a source citation so you can open the specific document and
+verify the claim yourself.
+
+The optional argument scopes the audit to a particular character, location, or
+topic. Without an argument the audit covers the full campaign.
+
+Your AI client can call `audit_campaign_consistency` directly. It returns
+structured findings with severity, description, and source citations.
+
+### Scope searches with context profiles
+
+Context profiles let you define a reusable boundary for LoreBridge searches.
+Open **Configure Profiles** in the LoreBridge module settings (GM-only) to
+create a profile. Each profile sets:
+
+- **Document types** — which of journals, actors, and scenes are included
+- **Visibility mode** — all documents, player-safe only, or GM-only
+- **Document cap** — an optional maximum number of results
+
+Activate a profile with the `/lb profile` chat command:
+
+```
+/lb profile
+/lb profile Barovia Region
+/lb profile off
+```
+
+Without an argument, `/lb profile` shows the currently active profile. Pass a
+profile name to activate it (case-insensitive prefix match). Pass `off` to
+clear it and return to unrestricted search.
+
+An active profile scopes every `search_campaign` request automatically — the AI
+only sees the documents within the configured boundary until the profile is
+cleared.
