@@ -30,6 +30,18 @@ priority over Ollama.
 These values are read at startup, cached, and **never** returned by any API
 endpoint or logged. See [Provider setup](Provider-Setup) for full instructions.
 
+## ElevenLabs TTS variable (optional)
+
+Set this to enable spoken audio for AI NPC dialogue. Requires an ElevenLabs
+Starter plan or higher — the free tier does not allow voice API access.
+
+| Variable | Description |
+| --- | --- |
+| `ELEVENLABS_API_KEY` | ElevenLabs API key. Enables the `/v1/tts/speak` endpoint used by the @NPC Mention feature. Per-actor Voice IDs are configured in the actor sheet, not here. |
+
+`ELEVENLABS_API_KEY` is never returned by any API endpoint, logged, or stored
+in Foundry.
+
 ## GitHub campaign backup variables (optional)
 
 Set these to enable the `/lb backup` and `/lb restore` commands. All five are

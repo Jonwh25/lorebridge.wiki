@@ -253,6 +253,93 @@ backup required.
 
 ---
 
+## Live session tools
+
+These features are designed to be used while the session is running.
+
+### Session Command Center (v0.15.0+)
+
+Click the `⚔️` button in the Foundry scene controls sidebar (GM only) to open
+the **Session Command Center** — a floating panel showing:
+
+- Active scene name
+- Current combat tracker state (round, current turn, initiative order)
+- Recent chat messages
+- Quick links to common GM actions
+
+The panel stays open while you work in Foundry. Close it with the `✕` button or
+by clicking the `⚔️` button again.
+
+---
+
+### @NPC Mention — live in-character dialogue (v0.15.0+)
+
+Address an AI-enabled NPC directly in the Foundry chat bar:
+
+```
+@Morgantha Are you really just a pie merchant?
+@Vistani What do you know about the castle?
+```
+
+The NPC's response is posted publicly in chat, attributed to the NPC by name.
+Conversation history is maintained per actor for the session (up to 20 turns).
+
+**One-time setup:**
+
+1. Enable **@NPC Mention Responses** in LoreBridge Feature Settings (GM only, off by default)
+2. Open an actor sheet → ⋮ menu → **Configure NPC Preamble**
+3. Check **Enable AI responses for this NPC**
+4. Optionally write a personality preamble (voice, mannerisms, speech patterns)
+5. Optionally paste an ElevenLabs Voice ID to enable spoken audio for this NPC (see [ElevenLabs TTS](#elevenlabs-tts-for-npc-dialogue-v0150))
+
+Players or GM can now address the NPC in chat with `@ActorName message`.
+
+**GM chat commands:**
+
+```
+/lb npc enable Morgantha       — enable AI responses for an actor
+/lb npc disable Morgantha      — disable AI responses
+/lb npc preamble Morgantha | She speaks in riddles and half-truths
+/lb npc clear Morgantha        — reset conversation history
+/lb npc list                   — show all AI-enabled actors
+```
+
+> **Note:** The NPC actor must have an AI provider configured on the backend (see [Provider setup](Provider-Setup)) and must be enabled in Configure NPC Preamble.
+
+---
+
+### ElevenLabs TTS for NPC dialogue (v0.15.0+)
+
+When configured, AI NPC responses are spoken aloud automatically after
+appearing in chat.
+
+**Requirements:**
+
+- An [ElevenLabs](https://elevenlabs.io) account at **Starter plan or higher** — the free tier does not allow voice API access
+- `ELEVENLABS_API_KEY` set as a backend environment variable (key never leaves the server)
+- A Voice ID set per actor in **Configure NPC Preamble**
+
+**Backend setup:**
+
+Add `ELEVENLABS_API_KEY` to your pm2 ecosystem config env block and reload:
+
+```bash
+pm2 startOrRestart /path/to/ecosystem.config.cjs --update-env
+```
+
+See [Environment variables](Environment-Variables) for the full variable reference.
+
+**Per-actor voice assignment:**
+
+1. Go to your [ElevenLabs Voices](https://elevenlabs.io/app/voices) page and copy the Voice ID for the voice you want
+2. Open the actor sheet → ⋮ menu → **Configure NPC Preamble**
+3. Paste the Voice ID into the **ElevenLabs Voice ID** field and save
+
+Each NPC can have a distinct voice. If no voice ID is set, responses appear in
+chat but are not spoken aloud.
+
+---
+
 ## Campaign curation and integrity
 
 These tools help you keep a long-running campaign healthy and internally
