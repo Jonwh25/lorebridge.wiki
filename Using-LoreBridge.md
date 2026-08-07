@@ -253,6 +253,47 @@ backup required.
 
 ---
 
+## NPC Creation (v0.16.0+)
+
+### D&D 5e NPC Stat Block Generator
+
+Create a complete, combat-ready D&D 5e NPC without leaving Foundry.
+
+1. Open the **Create Actor** dialog (any NPC actor type, D&D 5e system)
+2. Click **Generate Full Stat Block with AI**
+3. Describe the NPC in plain text — name, role, personality, challenge rating, any special traits
+4. Choose **Modern Rules (2024)** or **Legacy Rules (2014)**
+5. Review the preview — ability scores, AC, HP, speed, traits, actions, and special abilities
+6. Click **Create Actor** to drop the NPC into a "LoreBridge NPCs" folder in Foundry
+
+Actions, features, and natural attacks are sourced from dnd5e compendiums first (Claw, Bite, Multiattack, Legendary Resistance, etc.). Synthetic items are generated only when no compendium match is found.
+
+Requires a text AI provider configured on the backend — see [Provider setup](Provider-Setup).
+
+### AI Portrait Generation
+
+Generate an AI portrait for any NPC actor and apply it directly to the actor sheet and token.
+
+1. Open an NPC actor sheet
+2. Click the **portrait icon** in the sheet header (GM only)
+3. Review the pre-filled subject (name + gender + race) and context (biography Appearance)
+4. Choose an art style — **Semi-Realistic Fantasy** is the default
+5. Click **Generate** — the image is sent to your configured image provider
+6. Preview the result, then **Apply** (saves to Foundry and sets the portrait), **Regenerate** for a different image, or **Discard**
+
+**Tips:**
+- Fill in the **Appearance** section of the NPC's biography before generating — that text becomes the portrait context automatically
+- Each **Regenerate** uses a random seed so you get genuinely different results
+- The **Portrait Save Directory** setting (LoreBridge module settings) controls where images are saved. Default: `modules/lorebridge/images`
+
+Requires a separate image provider configured on the backend — see [Image provider setup](Image-Provider-Setup).
+
+### Generation History
+
+Every AI generation — stat blocks, journal content, NPC profiles — is saved to a world-scoped history log. Click **Generation History** in the LoreBridge panel (GM only) to browse previous outputs and reopen any of them without regenerating.
+
+---
+
 ## Live session tools
 
 These features are designed to be used while the session is running.

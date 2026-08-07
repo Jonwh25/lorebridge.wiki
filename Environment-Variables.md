@@ -30,6 +30,28 @@ priority over Ollama.
 These values are read at startup, cached, and **never** returned by any API
 endpoint or logged. See [Provider setup](Provider-Setup) for full instructions.
 
+## Image provider variables (optional)
+
+Setting any one of these enables the **AI Portrait Generation** feature (v0.16.0+). The image provider is separate from the text AI provider — they can be mixed freely.
+
+| Variable | Description |
+| --- | --- |
+| `IMAGE_PROVIDER` | Force a specific image provider: `stability`, `flux`, `workersai`, `ideogram`, or `openai`. Auto-detected from API keys when not set. |
+| `STABILITY_API_KEY` | Stability AI API key. Enables portrait generation via Stable Image Core or Ultra. |
+| `STABILITY_MODEL` | Stability model override. Default `stable-image-core`; also supports `stable-image-ultra`. |
+| `FLUX_API_KEY` | FLUX (Black Forest Labs) API key. Enables portrait generation via async FLUX Pro. |
+| `FLUX_MODEL` | FLUX model override. Default `flux-pro-1.1`. |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID for Workers AI. Required together with `CLOUDFLARE_API_TOKEN`. |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with AI permissions. Required together with `CLOUDFLARE_ACCOUNT_ID`. |
+| `CLOUDFLARE_IMAGE_MODEL` | Workers AI model. Default `@cf/black-forest-labs/flux-1-schnell`. |
+| `IDEOGRAM_API_KEY` | Ideogram API key. Enables portrait generation via Ideogram. |
+| `IDEOGRAM_MODEL` | Ideogram model override. Default `V_3`. |
+| `OPENAI_IMAGE_MODEL` | OpenAI image model. Default `dall-e-3`. Only active when `IMAGE_PROVIDER=openai`. |
+
+Auto-detection order when `IMAGE_PROVIDER` is not set: stability → flux → workersai → ideogram → openai.
+
+See [Image provider setup](Image-Provider-Setup) for full configuration instructions.
+
 ## ElevenLabs TTS variable (optional)
 
 Set this to enable spoken audio for AI NPC dialogue. Requires an ElevenLabs

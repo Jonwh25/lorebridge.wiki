@@ -7,6 +7,7 @@ Foundry Virtual Tabletop world.
 ## Using LoreBridge
 
 - [Using LoreBridge with your AI](Using-LoreBridge) — example prompts for session prep, mid-session lookups, content generation, dice rolling, and journal updates
+- [NPC creation](Using-LoreBridge#npc-creation-v0160) — stat block generator, AI portrait generation, generation history
 - [Live session tools](Using-LoreBridge#live-session-tools) — Session Command Center, @NPC Mention in-character dialogue, ElevenLabs TTS
 - [Post-session workflow](Using-LoreBridge#post-session-workflow) — entity cleanup, Party Recap, batch approval, diff preview, and rollback
 - [Campaign curation and integrity](Using-LoreBridge#campaign-curation-and-integrity) — health checks, consistency audits, and context profiles
@@ -29,6 +30,7 @@ Foundry Virtual Tabletop world.
 - [Connecting an AI client](AI-Client-Setup)
 - [Environment variables](Environment-Variables)
 - [AI provider setup](Provider-Setup)
+- [Image provider setup](Image-Provider-Setup) — configure Stability AI, Cloudflare Workers AI, FLUX, Ideogram, or OpenAI for NPC portrait generation
 - [Macro Tools](Macro-Tools) — extend LoreBridge with GM-authored Foundry macros
 
 ## Campaign backups
