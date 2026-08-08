@@ -7,6 +7,12 @@ content from your Foundry world.
 This page shows real examples of how to get the most out of it at every stage
 of your game.
 
+LoreBridge 0.19.0 uses [local-first hybrid search](Local-First-Hybrid-Search):
+Spotlight Omnisearch and Foundry-native name candidates are live-resolved and
+combined with LoreBridge's existing bounded content search. This improves exact
+and partial name discovery without weakening permissions or replacing body-text
+search.
+
 ---
 
 ## Session prep

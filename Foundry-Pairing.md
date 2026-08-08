@@ -9,6 +9,7 @@ WebSocket connection.
 - The LoreBridge backend is running and healthy (`/health` returns `ok`)
 - The backend is reachable at your public HTTPS URL via the reverse proxy
 - `LOREBRIDGE_PAIRING_ENABLED` is set to `true` in the backend configuration
+- Spotlight Omnisearch 4.0.2 or newer is installed and enabled in the world
 
 ## Steps
 
@@ -62,6 +63,10 @@ Module Settings → LoreBridge**:
 | --- | --- | --- |
 | Session Log Journal | `Session Logs` | Name of the journal that contains session log pages. Each page is treated as one session entry. Change this if your session log journal has a different name. |
 | Excluded Compendiums | _(empty)_ | Comma-separated list of compendium pack IDs to hide from LoreBridge tools (e.g. `dnd5e.spells,world.private`). Useful for excluding large system compendiums from search results. |
+
+Dig Down is optional. If it owns file discovery in a large world, disable
+Spotlight's file-search option to avoid maintaining duplicate file indexes.
+LoreBridge does not change either module's settings automatically.
 
 ---
 
