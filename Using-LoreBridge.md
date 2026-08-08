@@ -53,6 +53,19 @@ expect.
 
 ---
 
+## Player questions in Foundry
+
+The optional [Player Lore Assistant](Player-Lore-Assistant) lets players ask
+questions with `/lb <question>` or `/lb ask <question>`. Answers can use only
+journals that the GM explicitly published and that the requesting player can
+currently view in Foundry. Player answers appear in public chat with source
+citations so the table can see both the answer and its basis.
+
+This is separate from the GM assistant. Players cannot use it to invoke writes,
+macros, generation utilities, or hidden campaign retrieval.
+
+---
+
 ## Combat and dice
 
 **Check initiative and turn order**

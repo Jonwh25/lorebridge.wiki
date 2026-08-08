@@ -7,6 +7,7 @@ Foundry Virtual Tabletop world.
 ## Using LoreBridge
 
 - [Using LoreBridge with your AI](Using-LoreBridge) — example prompts for session prep, mid-session lookups, content generation, dice rolling, and journal updates
+- [Player Lore Assistant](Player-Lore-Assistant) — safely publish selected journals for player questions in Foundry chat
 - [NPC creation](Using-LoreBridge#npc-creation-v0160) — stat block generator, AI portrait generation, generation history
 - [Live session tools](Using-LoreBridge#live-session-tools) — Session Command Center, @NPC Mention in-character dialogue, ElevenLabs TTS
 - [Post-session workflow](Using-LoreBridge#post-session-workflow) — entity cleanup, Party Recap, batch approval, diff preview, and rollback
