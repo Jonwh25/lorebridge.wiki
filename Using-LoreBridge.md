@@ -119,6 +119,49 @@ The AI generates the table and sends an approval request to Foundry. A dialog
 appears showing all the entries — click **Approve** to create the RollTable
 document in your world.
 
+### In-Foundry generation controls
+
+| Where | Control | Result |
+| --- | --- | --- |
+| Journal page header | Feather icon | Read-aloud boxed text appended to the active page after review |
+| Session log header | Scroll icon | Second-person narrative recap |
+| Session log header | Wizard-hat icon | Lazy DM session prep saved to the "Lazy DM Prep" journal |
+| Session log header | Users icon | Player-safe Discord-formatted Party Recap with copy and download |
+| NPC actor header | Portrait icon | AI portrait preview with Apply, Regenerate, and Discard |
+| NPC actor ⋮ menu | NPC Workspace | Full independently generated and editable NPC profile |
+| Create Actor dialog | Generate Full Stat Block with AI | Previewed D&D 5e NPC and embedded actions |
+| Scene sheet header | Dice icon | Encounter hooks grounded in the scene and linked sources |
+| Journal page footer | Question input | Inline question answering grounded in the active page |
+
+### Foundry chat commands
+
+Ask a GM-only campaign question:
+
+```text
+/lb Who is Strahd and where did the party last see him?
+```
+
+Start and end a private in-character conversation grounded in an actor's
+biography:
+
+```text
+/lb roleplay Strahd von Zarovich
+/lb What do you want from us?
+/lb end
+```
+
+Generate a city/location profile or a cast of NPCs grounded in existing
+campaign lore:
+
+```text
+/lb city a corrupt port city on the edge of a cursed forest
+/lb npcs 5 the village of Barovia
+```
+
+The preview can be saved as a page in the "Generated Locations" or "Generated
+NPCs" journal. `/lb npcs` defaults to five NPCs and accepts a leading count up
+to ten.
+
 ---
 
 ## Custom macro tools

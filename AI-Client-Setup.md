@@ -215,6 +215,8 @@ your live world.
 | `generate_roll_table` | Ask the AI to generate a themed roll table and propose it for creation in Foundry. GM must approve before the RollTable document is created. Requires an AI provider configured on the backend. |
 | `list_macro_tools` | List GM-authored macro tools available as MCP tools |
 | `call_macro_tool` | Execute a GM-authored macro tool by name |
+| `check_campaign_health` | Scan campaign documents for broken UUID links, missing targets, and empty stubs |
+| `audit_campaign_consistency` | Identify contradictions, timeline gaps, and naming inconsistencies with source citations |
 
 All read tools accept an optional `mode` parameter (`"gm"` or `"player"`). In
 player mode, results are filtered to documents with Observer or higher
