@@ -292,6 +292,63 @@ Requires a separate image provider configured on the backend — see [Image prov
 
 Every AI generation — stat blocks, journal content, NPC profiles — is saved to a world-scoped history log. Click **Generation History** in the LoreBridge panel (GM only) to browse previous outputs and reopen any of them without regenerating.
 
+### NPC Profiles & AI Workspace (v0.17.0+)
+
+Generate a full narrative profile for any NPC actor without leaving Foundry.
+
+**Opening the workspace:**
+
+1. Open any NPC actor sheet
+2. Click the **⋮ menu** in the sheet header → **NPC Workspace**
+3. The workspace window opens alongside the sheet
+
+**Profile sections generated:**
+
+| Section | Contents |
+|---|---|
+| Identity & Appearance | Name, age, gender, physical description |
+| Personality | Traits, mannerisms, quirks, speech patterns |
+| Personality & Motivation | Ideal, bond, flaw (D&D 5e format) |
+| Background & History | Origin, backstory, formative events |
+| Roleplay Guide | How to voice the NPC, example phrases |
+| Secrets & Hooks | Hidden knowledge, plot hooks |
+| Relationships | Key allies, rivals, family |
+| Current Situation | Goals, immediate concerns, location |
+
+**Generating profile data:**
+
+- Generate each section individually with the **Generate** button next to it
+- Use **Generate Full Profile** (⋮ menu) to populate all sections at once
+- Generated text lands in editable text fields — revise freely before saving
+
+**Syncing to native dnd5e fields:**
+
+Click **Save to Actor** to write the profile back to the NPC sheet. Fields sync automatically:
+
+| Profile field | dnd5e field |
+|---|---|
+| Name | Token name |
+| Gender / Pronouns | Biography Gender / Pronouns |
+| Appearance | Biography Appearance |
+| Languages | Traits → Languages (known) + Special |
+| Personality Trait | Biography Personality Trait |
+| Ideal | Biography Ideal |
+| Bond | Biography Bond |
+| Flaw | Biography Flaw |
+| Background & History | Biography Background |
+
+Languages are parsed from the AI-generated comma-separated list and mapped to the dnd5e checkbox values automatically. Any language not in the standard list goes into the **Special** field, separated by semicolons.
+
+**Gender-aware generation:**
+
+The workspace includes a **Gender** field at the top. When set, the AI uses correct pronouns throughout all generated sections. Click **Hold Gender** to lock the value so it persists across full-profile regenerations.
+
+**Inline panel:**
+
+A compact read-only summary of the NPC profile is injected directly into the actor sheet (below the biography tabs). This lets you read key profile data at a glance without opening the workspace window.
+
+Requires a text AI provider configured on the backend — see [Provider setup](Provider-Setup).
+
 ---
 
 ## Live session tools
