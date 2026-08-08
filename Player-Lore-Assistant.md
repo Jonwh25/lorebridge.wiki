@@ -1,19 +1,20 @@
 # Player Lore Assistant
 
 The Player Lore Assistant lets players ask campaign questions in Foundry chat
-using only lore that the GM has explicitly published and the player can
-currently view. It is read-only and disabled by default.
+using only lore that the GM has explicitly published and that can be shared
+safely with every non-GM world user. It is read-only and disabled by default.
 
 ## Security model
 
 Every player question must pass two independent checks:
 
 1. The journal is selected in the GM-managed Player Lore publication list.
-2. The requesting player currently has Foundry Observer permission or higher.
+2. Every non-GM world user currently has Foundry Observer permission or higher.
 
-Both checks run for every request. Removing a journal from the publication
-list, lowering its Foundry ownership, or disabling the feature takes effect on
-the next question. No search index needs to be rebuilt.
+Both checks run for every request using Foundry's effective per-user permission
+API. Removing a journal from the publication list, denying it to any player,
+or disabling the feature takes effect on the next question. No search index
+needs to be rebuilt.
 
 Player requests are sent through the Foundry module socket to the connected GM
 browser. The GM browser performs the backend request, so players never receive
@@ -25,10 +26,11 @@ GM retrieval, generation utilities, or arbitrary JavaScript execution.
 1. Open **Game Settings → Configure Settings → Module Settings**.
 2. Open **Configure Features**.
 3. Enable **Player Lore Assistant** and save.
-4. Give players Observer permission or higher on each journal you intend to
-   publish. The journal's Ownership Configuration must make it player-visible.
+4. Give every non-GM user Observer permission or higher on each journal you
+   intend to publish. Player Lore answers are public, so one explicit denial
+   makes that journal ineligible.
 5. Open **Configure Player Lore**.
-6. Select the player-visible journals LoreBridge may use and save.
+6. Select the all-player-visible journals LoreBridge may use and save.
 
 Only journals that are both player-visible and selected are eligible. If no
 eligible journals exist, LoreBridge warns the GM instead of publishing hidden
@@ -67,8 +69,9 @@ automatically deleted; remove them through Foundry chat moderation if needed.
 
 ### Configure Player Lore shows no journals
 
-The publication dialog lists only player-visible journals. Set the intended
-journal's default ownership to Observer or higher, then reopen the dialog.
+The publication dialog lists only journals observable by every non-GM user.
+Review the intended journal's default and per-user Ownership Configuration,
+then reopen the dialog.
 
 ### Players see that Player Lore is unavailable
 
