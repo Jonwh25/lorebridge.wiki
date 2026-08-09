@@ -80,6 +80,17 @@ macros, generation utilities, or hidden campaign retrieval.
 **Look up a combatant**
 > *"Who's the goblin boss in this fight? What's his HP and AC?"*
 
+**Propose a controlled combat action**
+> *"Advance the active combat to the next turn because the current combatant has finished."*
+
+> *"Set this combatant's initiative to 18 to correct the recorded roll."*
+
+> *"End the active combat because the encounter is complete."*
+
+These three writes are disabled by default and require a short-lived, single-use
+GM approval against an unchanged combat snapshot. Ending combat also uses
+Foundry's native destructive confirmation. See [Controlled Combat Writes](Controlled-Combat-Writes).
+
 **Roll dice**
 > *"Roll initiative for a group of four goblins."*
 

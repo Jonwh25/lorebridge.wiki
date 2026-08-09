@@ -9,6 +9,7 @@ Foundry Virtual Tabletop world.
 - [Using LoreBridge with your AI](Using-LoreBridge) — example prompts for session prep, mid-session lookups, content generation, dice rolling, and journal updates
 - [Player Lore Assistant](Player-Lore-Assistant) — safely publish selected journals for player questions in Foundry chat
 - [Local-first hybrid search](Local-First-Hybrid-Search) — Spotlight requirements, search behavior, safety boundaries, and troubleshooting
+- [Controlled combat writes](Controlled-Combat-Writes) — opt-in next-turn, initiative, and end-combat proposals with GM approval and stale-state checks
 - [Browser console API](Browser-Console-API) — inspect the connection and call approved local capabilities for development and testing
 - [NPC creation](Using-LoreBridge#npc-creation-v0160) — stat block generator, AI portrait generation, generation history
 - [Live session tools](Using-LoreBridge#live-session-tools) — Session Command Center, @NPC Mention in-character dialogue, ElevenLabs TTS

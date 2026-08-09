@@ -140,6 +140,9 @@ enabled_tools = [
   "get_scene",
   "get_active_scene",
   "get_combat_state",
+  "next_turn",
+  "set_initiative",
+  "end_combat",
   "roll_dice",
   "get_chat_messages",
   "search_assets",
@@ -198,6 +201,9 @@ your live world.
 | `get_scene` | One scene with linked journal, map notes, and placed tokens |
 | `get_active_scene` | The scene currently viewed by the GM |
 | `get_combat_state` | Active encounter round, turn, initiative order, and combatants |
+| `next_turn` | Propose advancing the active combat by exactly one turn; requires Controlled Combat Writes and GM approval |
+| `set_initiative` | Propose one bounded initiative value for one combatant; requires Controlled Combat Writes and GM approval |
+| `end_combat` | Propose ending the active combat through Foundry's destructive confirmation; requires Controlled Combat Writes and GM approval |
 | `roll_dice` | Roll Foundry-native dice formulas (`1d20+5`, `4d6kh3`, etc.) |
 | `get_chat_messages` | Recent Foundry chat history |
 | `search_assets` | Filename search across configured Foundry asset directories |
