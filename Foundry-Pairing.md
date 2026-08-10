@@ -15,22 +15,21 @@ WebSocket connection.
 
 Open the Foundry world as a GM, then:
 
-1. Go to **Game Settings → Configure Settings → Module Settings → LoreBridge**.
-2. Enable **LoreBridge Capability API**.
-3. Enable **Remote AI Integration**.
-4. Leave **Remote AI Provider** set to **None** — the provider is configured
+1. Go to **Game Settings → Module Settings** and select **Open LoreBridge Settings**.
+2. In the **Connection** section, enable **LoreBridge Capability API** and **Remote AI Integration**.
+3. Leave **Remote AI Provider** set to **None** — the provider is configured
    via backend environment variables, not in Foundry.
-5. Select **Save Settings** and reload the world when prompted.
-6. Return to the LoreBridge module settings and select **Configure LoreBridge**.
-7. Enter the public backend base URL:
+4. Select **Save Connection**, then reload the world when prompted.
+5. Reopen **Open LoreBridge Settings** and return to the **Connection** section.
+6. Enter the public backend base URL:
 
    ```
    https://<YOUR_DOMAIN>/lorebridge-api
    ```
 
-8. Select **Save URL**, then **Check Connection**. The panel should confirm the
+7. Select **Save URL**, then **Check Connection**. The panel should confirm the
    backend is reachable.
-9. Select **Pair** and confirm the one-time pairing code when it appears.
+8. Select **Pair** and confirm the one-time pairing code when it appears.
 
 The panel should report **Connected** and **Paired: Yes**.
 
@@ -56,8 +55,8 @@ Expected output:
 
 ## World settings
 
-After pairing, review these settings in **Game Settings → Configure Settings →
-Module Settings → LoreBridge**:
+After pairing, review these settings in the LoreBridge Settings workspace
+(**Game Settings → Module Settings → Open LoreBridge Settings**):
 
 | Setting | Default | Description |
 | --- | --- | --- |
@@ -72,7 +71,7 @@ LoreBridge does not change either module's settings automatically.
 
 ## Feature settings
 
-Select **Configure Features** in the LoreBridge module settings to control
+Open the **Features** section of the LoreBridge Settings workspace to control
 which capabilities are active in this world:
 
 | Setting | Default | Description |
