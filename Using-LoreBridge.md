@@ -560,7 +560,13 @@ create a profile. Each profile sets:
 
 - **Document types** — which of journals, actors, and scenes are included
 - **Visibility mode** — all documents, player-safe only, or GM-only
-- **Document cap** — an optional maximum number of results
+- **Document cap** — maximum number of documents gathered (10–200)
+- **Always include active scene** — when checked, the currently viewed scene is
+  always included in audits and related-document lookups even if scenes are not
+  in the allowed document types
+- **Excluded Compendiums** — a comma-separated list of compendium pack IDs
+  (e.g. `dnd5e.spells, world.secret`) excluded by this profile in addition to
+  the global Excluded Compendiums setting
 
 Activate a profile with the `/lb profile` chat command:
 
@@ -574,6 +580,17 @@ Without an argument, `/lb profile` shows the currently active profile. Pass a
 profile name to activate it (case-insensitive prefix match). Pass `off` to
 clear it and return to unrestricted search.
 
-An active profile scopes every `search_campaign` request automatically — the AI
-only sees the documents within the configured boundary until the profile is
-cleared.
+An active profile scopes all of the following automatically:
+
+- **`search_campaign`** — only searches within the configured document types and
+  visibility mode, up to the document cap
+- **`audit_campaign_consistency` / `/lb audit`** — gathers only the allowed
+  document types for analysis; the active scene is added if the toggle is set
+- **`get_related_documents`** — filters returned related documents to the
+  allowed types and caps results at the profile's document limit
+- **Compendium tools** — merges the profile's excluded pack IDs with the global
+  setting for `list_compendiums`, `search_compendium`, and `get_compendium_entry`
+
+To reuse a profile as a starting point, click **Duplicate** in the profiles
+list. The copy gets a new ID and a ` (copy)` suffix and is not automatically
+activated.
