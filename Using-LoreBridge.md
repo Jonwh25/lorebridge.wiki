@@ -511,6 +511,41 @@ chat but are not spoken aloud.
 
 ---
 
+
+### NPC Persistent Memory (v0.23.0+)
+
+Every time a player uses `@NPC` to address an NPC, LoreBridge automatically
+saves that exchange to the actor's persistent memory. In future sessions those
+memories are fed back into the roleplay prompt so the NPC stays consistent with
+previous conversations — recalling promises, grudges, gifts, or names.
+
+**How it works:**
+
+- Each completed `@NPC` exchange (player message + NPC response) is saved as a
+  memory entry on the actor.
+- Up to **50 entries** are kept per NPC (oldest are pruned automatically).
+- The **20 most recent memories** are injected into every future roleplay prompt
+  so the AI has context without hitting token limits.
+- Memories persist across sessions — they are stored in actor flags, not in
+  browser memory.
+
+**Managing memories (GM only):**
+
+Open an NPC actor sheet and choose one of:
+
+| Path | What it opens |
+|---|---|
+| Actor sheet inline panel → **Memories** tab | Read-only list, newest first, per-entry delete |
+| ⋮ menu → **NPC Workspace** → **Memories** nav item | Full management view with delete and Clear All |
+
+From either view you can delete individual entries or clear all memories for the NPC.
+
+> **Note:** Memories accumulate automatically — no setup beyond enabling @NPC
+> Mention Responses is required. The feature is always on once @NPC mentions are
+> enabled.
+
+---
+
 ## Campaign curation and integrity
 
 These tools help you keep a long-running campaign healthy and internally
