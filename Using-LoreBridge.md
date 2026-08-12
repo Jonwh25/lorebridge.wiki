@@ -332,12 +332,14 @@ backup required.
 
 Create a complete, combat-ready D&D 5e NPC without leaving Foundry.
 
-1. Open the **Create Actor** dialog (any NPC actor type, D&D 5e system)
-2. Click **Generate Full Stat Block with AI**
-3. Describe the NPC in plain text — name, role, personality, challenge rating, any special traits
-4. Choose **Modern Rules (2024)** or **Legacy Rules (2014)**
-5. Review the preview — ability scores, AC, HP, speed, traits, actions, and special abilities
-6. Click **Create Actor** to drop the NPC into a "LoreBridge NPCs" folder in Foundry
+1. Open the **Create Actor** dialog (Actors sidebar → **Create Actor**)
+2. Select **AI NPC** from the type list — it appears after Vehicle, matching the style of the native options
+3. Click **Create Actor** to open **LoreBridge — Generate NPC**
+4. Describe the NPC in plain text — name, role, personality, challenge rating, any special traits
+5. Choose **Modern Rules (2024)** or **Legacy Rules (2014)**
+6. Click **Generate** to produce the stat block
+7. Review the preview — ability scores, AC, HP, speed, traits, actions, and special abilities
+8. Click **Create Actor** to drop the NPC into a "LoreBridge NPCs" folder in Foundry
 
 Actions, features, and natural attacks are sourced from dnd5e compendiums first (Claw, Bite, Multiattack, Legendary Resistance, etc.). Synthetic items are generated only when no compendium match is found.
 
@@ -629,3 +631,64 @@ An active profile scopes all of the following automatically:
 To reuse a profile as a starting point, click **Duplicate** in the profiles
 list. The copy gets a new ID and a ` (copy)` suffix and is not automatically
 activated.
+
+---
+
+## Session Tools (v0.25.0+)
+
+LoreBridge places session setup and reset controls in the Foundry locations where GMs naturally reach for them — the Create Actor dialog, the Macros sidebar, and the Session Command Center.
+
+### Player Party — bulk user and actor creation
+
+Provision a full group for a one-shot or new campaign in one step.
+
+1. Open the Actors sidebar → **Create Actor**
+2. Select **Player Party** from the type list
+3. Click **Create Actor** to open **LoreBridge — Create Player Party**
+4. Enter one player name per line. Optionally append `+N` to create extra actors per user (e.g. `Thalindra+2` creates one user and three actors — one default character plus two extras)
+5. Set a **Folder** name (default: Heroes)
+6. Choose **Password strength**: Simple (pronounceable, easier to type) or Strong (random alphanumeric)
+7. Click **Create Party**
+
+LoreBridge creates one Foundry User and one linked Actor per name (plus any `+N` extras), assigns the Player role, and shows a copyable credential table you can share with your players.
+
+### Distribute Hotbar to Players
+
+Send your configured hotbar pages to all connected players at once.
+
+1. Open the **Macros** sidebar tab
+2. Click **Distribute Hotbar to Players** at the bottom of the sidebar
+3. Select which hotbar pages (1–5) to broadcast
+4. Confirm
+
+Connected players overwrite only the selected pages. Disconnected players are not affected and will not receive stale data when they reconnect.
+
+### Remove All Players
+
+Reset non-GM accounts between campaigns or sessions.
+
+Open the **Session Command Center** (⚔️ in scene controls) → **Quick Actions** → **Remove All Players…**
+
+A confirmation dialog lists every Player and Trusted account that will be deleted. GM (role 4) and Assistant GM (role 3) accounts are never affected.
+
+> **Warning:** This is permanent. Deleted accounts cannot be recovered. The dialog shows you exactly who will be removed before you confirm.
+
+### Import from Backup — player character restore
+
+Players can restore their own character from the GitHub backup without GM involvement.
+
+**Player steps:**
+
+1. Open your character actor sheet
+2. Click the **⋮** (three-dot) menu in the sheet header
+3. Select **Import from Backup**
+4. Choose the backup entry from the list
+5. Confirm the import
+
+The import overwrites the actor's Foundry data fields with the backup version. The actor's Foundry ID is never changed.
+
+**Requirements and limits:**
+
+- The player must have OWNER permission on the actor
+- Only character-type actors (`type: "character"`) are listed — NPC backups are never exposed to players
+- The backend must be connected and the player's Foundry session must be authenticated (paired)
