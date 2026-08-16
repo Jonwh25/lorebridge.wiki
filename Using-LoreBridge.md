@@ -634,6 +634,101 @@ activated.
 
 ---
 
+## Session Tracking & Campaign Intelligence (v0.27.0+)
+
+LoreBridge analyses your session logs using AI extraction to automatically keep tracker files in sync with what actually happened at the table. All tracker data is committed to your GitHub campaign repository so it's versioned and recoverable.
+
+### Session Log Creator — Add Session button
+
+Create a new session log page without leaving Foundry.
+
+1. Open the **Session Logs** journal (or the **Session Command Center**)
+2. Click **Add Session** in the journal header (or in the SCC quick actions)
+3. A dialog appears pre-filled with the next session number (auto-detected) and today's date
+4. Edit either field, then click **Create Session** to add the page to the journal
+
+The new page is pre-populated with the standard structured template — Region/Locations/NPCs/Quests header, story sections, and an End of Session footer — and the journal opens to the new page automatically.
+
+### Post-Session Checklist
+
+Run the full end-of-session workflow in one click.
+
+Open the **Session Command Center** (⚔️ in scene controls) → **Post-Session Checklist**
+
+The checklist runs these steps in sequence and shows a per-step result summary:
+
+1. **NPC Status Tracker** — reads recent session logs and updates `npc_status.json` with current alive/dead/ghost/undead state for each NPC mentioned. A GM confirmation dialog appears before any status is written; existing entries are preserved and only changed states are updated.
+2. **NPC Encounter Tracker** — appends every newly mentioned NPC to `encountered_npcs.json`. Existing entries are never removed.
+3. **Quest Status Tracker** — updates `quest_status_summary.json` with per-quest status (`available`, `in_progress`, `completed`, `failed`) extracted from session log content. Status is never regressed by a later tracker run.
+4. **Region Visit Tracker** — appends newly visited regions to `region_visits.json` with `visited`, `sessions`, and `firstSeen` fields.
+5. **Player Permissions Sync** — bulk sets Foundry **Observer** permission (`ownership.default = 2`) on all Campaign Codex journals matching entries in the tracker files. NPCs and regions always sync; quests with `available` status are excluded. Missing-journal names are reported without failing the sync.
+6. **GitHub Backup All** — commits all LoreBridge tracker JSON files and every Foundry macro to GitHub in a single authenticated commit.
+
+Each step shows its result (or error) inline so you can see exactly what changed.
+
+### Running trackers individually
+
+Each tracker and utility is also available as a standalone button in the **Session Command Center**:
+
+| Button | What it does |
+|---|---|
+| NPC Status | AI extraction of NPC status changes from session logs |
+| Encounters | Append newly mentioned NPCs to the encounter list |
+| Quest Status | Sync quest statuses from session log content |
+| Region Visits | Append newly visited regions |
+| Sync Permissions | Bulk-set Observer on all tracked Campaign Codex journals |
+| Match Portraits | Fuzzy-match existing artwork to NPC journals by name |
+| Backup All | Commit tracker JSON files and macros to GitHub |
+| CC Baseline | Snapshot Campaign Codex journal names and pre-populate tracker files |
+| Export CC | Export all Campaign Codex journals to GitHub |
+
+### Portrait Auto-Match
+
+Match existing portrait images to NPC journals without manual lookup.
+
+Open the **Session Command Center** → **Match Portraits**
+
+LoreBridge scans the `Data/portraits/` directory (configurable in LoreBridge Settings → Advanced) and compares image filenames to Campaign Codex NPC journal names using fuzzy name matching. A preview dialog appears showing:
+
+- **Exact matches** — portrait filename is an exact or near-exact name match
+- **Close matches** — portrait filename is similar (shown for GM review)
+- **Unmatched** — NPC journals without a candidate portrait
+
+Click **Apply** to set the portrait field on all matched NPC journals. Close matches are shown but not applied unless you approve them individually.
+
+### CC Baseline
+
+Snapshot Campaign Codex journal names and pre-populate empty tracker files before running the first AI tracker pass.
+
+Open the **Session Command Center** → **CC Baseline**
+
+Reads all journals from the Campaign Codex NPC, Location, Quest, and Region folders, commits `cc_baseline.json` to GitHub as a versioned snapshot, and writes empty entries into any tracker JSON file that doesn't already have data for those names. This lets the session trackers start from the known Campaign Codex state without requiring a full AI Initialize pass.
+
+### CC Journal Export
+
+Export all Campaign Codex journal content to GitHub in one click.
+
+Open the **Session Command Center** → **Export CC**
+
+Exports every journal inside each "Campaign Codex - *" folder tree (Factions, Groups, Locations, NPCs, Quests, Regions, Entries) plus each page of the Session Logs journal to GitHub under `sources/campaign codex/<folder>/<subfolders>/<name>.md`. Subfolder structure is preserved — for example, `Quests/Available/`, `Quests/Completed/`, `Quests/In Progress/`. Session log pages each become their own `.md` file under `sources/campaign codex/Session Logs/`.
+
+Files are committed in batches of 25 with per-chunk progress notifications in the Foundry notification bar. A results dialog at the end shows the per-folder file count and a link to the last commit on GitHub.
+
+This is useful for:
+- Keeping a human-readable mirror of your campaign world on GitHub
+- Providing context to AI clients that can read GitHub repositories
+- Backing up journal content separate from Foundry's world data
+
+### GitHub Backup All
+
+Back up all LoreBridge tracker JSON files and Foundry macros to GitHub.
+
+Open the **Session Command Center** → **Backup All** (or the last step of the **Post-Session Checklist** runs it automatically)
+
+All files are committed under `campaign/<lorefolderPath>/` in your configured GitHub campaign repository. This is separate from the CC Journal Export — Backup All targets tracker data and macros, not journal content.
+
+---
+
 ## Session Tools (v0.25.0+)
 
 LoreBridge places session setup and reset controls in the Foundry locations where GMs naturally reach for them — the Create Actor dialog, the Macros sidebar, and the Session Command Center.
