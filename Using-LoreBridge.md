@@ -221,6 +221,40 @@ ever written without your say-so.
 Requires the GitHub backup variables to be set on the backend — see
 [Campaign backups](Campaign-Backups).
 
+### GitHub Backups (per-category)
+
+The **Session Command Center** has a **GitHub Backups** section with dedicated
+buttons for each content category. Configure the destination paths once in
+**LoreBridge Settings → Backup Config**, then click a button to back up that
+category on demand.
+
+| Button | What it backs up |
+| --- | --- |
+| Backup NPCs | All NPC actors as Markdown files |
+| Backup Players | All player character actors as Markdown files |
+| Backup Journals | Non-CC, non-session-log journals as Markdown files |
+| Backup Macros | All world macros as `.js` files |
+| Backup Session Logs | All session log pages as Markdown files |
+
+**Folder picker:** actor and journal backups open a scrollable dialog showing
+all Foundry folders with checkboxes — all checked by default. Select All /
+Select None shortcuts are available. Selecting a parent folder automatically
+includes all descendant subfolders (recursive). Click **Backup** to proceed or
+**Cancel** to abort with no network activity.
+
+**Progress dialog:** a live-updating window shows file count and chunk progress
+while the backup runs.
+
+**Folder hierarchy:** files are committed under the full Foundry folder path,
+e.g. `04-world/Barovia/Strahd.md`.
+
+No automatic backup runs without a button press.
+
+### Raven's Eye scene/actor/journal/roll table backups
+
+The `/lb backup` and `/lb restore` commands back up and restore structured
+Foundry content using the Raven's Eye portable format:
+
 **Back up a scene folder to GitHub**
 ```
 /lb backup scenes Barovia
@@ -439,6 +473,7 @@ the **Session Command Center** — a floating panel showing:
 - Current combat tracker state (round, current turn, initiative order)
 - Recent chat messages
 - Quick links to common GM actions
+- **GitHub Backups** section with per-category backup buttons
 
 The panel stays open while you work in Foundry. Close it with the `✕` button or
 by clicking the `⚔️` button again.
