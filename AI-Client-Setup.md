@@ -158,7 +158,11 @@ enabled_tools = [
   "get_compendium_entry",
   "propose_journal_update",
   "generate_roll_table",
+  "search_roll_tables",
+  "list_playlists",
+  "search_playlists",
   "list_macro_tools",
+  "list_macros",
   "call_macro_tool",
 ]
 default_tools_approval_mode = "auto"
@@ -193,11 +197,11 @@ your live world.
 | Tool | Description |
 | --- | --- |
 | `get_world_summary` | World identity, game system, and document counts |
-| `search_journals` | Full-text search across journal names, page names, and page content |
+| `search_journals` | Full-text journal search with optional `folderId` and `journalId` scoping; results include folder context |
 | `get_journal_page` | Retrieve one journal page by ID |
-| `search_actors` | Search actors by name or description |
+| `search_actors` | Search actors by name or description with optional folder filtering and folder context |
 | `get_actor` | Identity and descriptive information for one actor |
-| `search_scenes` | Search scenes by name |
+| `search_scenes` | Search scenes by name with optional folder filtering and folder context |
 | `get_scene` | One scene with linked journal, map notes, and placed tokens |
 | `get_active_scene` | The scene currently viewed by the GM |
 | `get_combat_state` | Active encounter round, turn, initiative order, and combatants |
@@ -210,7 +214,7 @@ your live world.
 | `resolve_uuid` | Resolve any Foundry UUID to a normalized document |
 | `search_campaign` | Cross-type search across actors, journals, and scenes |
 | `get_related_documents` | Documents directly related to a UUID, one hop away |
-| `search_items` | Search world items by name or description |
+| `search_items` | Search world items by name or description with optional folder filtering and folder context |
 | `get_actor_inventory` | All items carried by a named actor |
 | `search_session_logs` | Keyword search across session log journal pages |
 | `get_session_log` | Full text of one session log page |
@@ -219,13 +223,19 @@ your live world.
 | `get_compendium_entry` | A specific compendium entry by pack and entry ID |
 | `propose_journal_update` | Propose a journal page content change; GM sees a preview and must approve before anything is written. Requires **Enable AI-Proposed Writes** to be on in module settings. |
 | `generate_roll_table` | Ask the AI to generate a themed roll table and propose it for creation in Foundry. GM must approve before the RollTable document is created. Requires an AI provider configured on the backend. |
-| `list_macro_tools` | List GM-authored macro tools available as MCP tools |
+| `search_roll_tables` | Search existing world roll tables by name or description with optional folder and visibility filters |
+| `list_playlists` | List playlists with current playback state, track counts, folder context, and visibility filtering |
+| `search_playlists` | Search playlist names with optional folder and visibility filters |
+| `list_macro_tools` | List callable GM-authored macro tools with optional folder filtering and folder context |
+| `list_macros` | List all world script macros with folder context and an `isCallable` indicator; does not execute them |
 | `call_macro_tool` | Execute a GM-authored macro tool by name |
 | `check_campaign_health` | Scan campaign documents for broken UUID links, missing targets, and empty stubs |
 | `audit_campaign_consistency` | Identify contradictions, timeline gaps, and naming inconsistencies with source citations |
 
-All read tools accept an optional `mode` parameter (`"gm"` or `"player"`). In
-player mode, results are filtered to documents with Observer or higher
-world-level ownership.
+Read tools that expose visibility-sensitive Foundry documents accept an optional
+`mode` parameter (`"gm"` or `"player"`). In player mode, results are filtered
+to documents with Observer or higher world-level ownership. Folder-aware search
+and discovery tools accept `folderId`; `search_journals` also accepts
+`journalId`.
 
 See [Macro Tools](Macro-Tools) for instructions on creating GM-authored tools.
