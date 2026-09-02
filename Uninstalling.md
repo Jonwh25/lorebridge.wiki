@@ -60,3 +60,16 @@ rm -rf <DATA_DIR>
 - **Codex**: remove the `[mcp_servers.lorebridge]` section from
   `.codex/config.toml` and remove the `LOREBRIDGE_CODEX_TOKEN` environment
   variable.
+
+## Dossier data and export cache
+
+Disabling LoreBridge's Campaign Codex integration preserves the dossier flags in
+the Foundry world; re-enable the integration and reload to restore widget access.
+Complete non-destructive export to ordinary GM-only pages is deferred backlog
+work, not an available migration action. Preserve a Foundry world backup before
+removing the integration; GitHub Markdown export does not include every dossier
+field. See [NPC Dossier](Campaign-Codex-NPC-Dossier).
+
+Removing `cc-export-hashes.json` affects only incremental GitHub export efficiency.
+Removing the backend identity file invalidates pairing tokens; these are different
+recovery operations.

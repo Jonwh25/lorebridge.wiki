@@ -47,7 +47,7 @@ Changing this setting triggers a reload dialog. You must reload Foundry for the 
 
 > **Data is preserved when disabled.** Turning the feature off does not delete any dossier data. All content stored in the `lorebridge.npcDossier` flag remains on the journal and is fully restored when the feature is re-enabled and Foundry is reloaded.
 
-If you intend to permanently remove the integration and need to access the dossier data without Campaign Codex, see the planned migration macro ([#260](https://github.com/Jonwh25/lorebridge/issues/260)).
+Complete export to ordinary GM-only journal pages is deferred backlog work ([#260](https://github.com/Jonwh25/lorebridge/issues/260)), not a delivered feature. Its future scope preserves original flags and excludes deletion and re-import. Re-enable the integration to recover widget access. GitHub Markdown export does not include every dossier field and is not a lossless dossier backup.
 
 ## How LoreBridge uses dossier data
 

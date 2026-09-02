@@ -130,3 +130,18 @@ No GM-owned script macros have a valid `loreBridgeTool` declaration. See
 - The macro type is **Script** (not Chat)
 - The macro body contains `const loreBridgeTool = { name, description, ... }`
   at the top level with a non-empty `name` and `description`
+
+## CC Export always says every file was exported
+
+Reload the Foundry tab after deploying the module. The new dialog has Committed
+and Unchanged columns; the old dialog has only Files. If the new UI still reports
+all files committed on every run, verify the backend was updated and restarted
+and its data directory can retain `cc-export-hashes.json`. See
+[incremental export](Campaign-Backups#incremental-campaign-codex-export).
+
+## Campaign Codex objective proposal cannot be applied
+
+Use a Campaign Codex Quest journal ID, keep the GM browser connected and paired,
+and enable AI-proposed writes. Expired or already-used tokens require a new
+proposal. Read the current objectives again before replacing the full list.
+See [quest objectives](Campaign-Codex-Quest-Objectives).

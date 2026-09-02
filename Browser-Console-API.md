@@ -79,3 +79,12 @@ pending proposal, and a valid single-use approval or audit token.
 
 Do not paste untrusted code into the Foundry console. The browser console itself
 can execute arbitrary JavaScript even though the LoreBridge API cannot.
+
+## Quest objective proposal fallback
+
+For an existing proposal token, the GM can use
+`LoreBridge.approveQuestObjectivesWrite(token)` or
+`LoreBridge.rejectQuestObjectivesWrite(token)`. These consume the same single-use
+proposal as the approval panel and retain GM/pairing checks; approval also checks
+the write setting. They do not accept arbitrary objective data. See
+[quest objectives](Campaign-Codex-Quest-Objectives).

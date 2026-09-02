@@ -59,3 +59,15 @@ LoreBridge.getConnectionStatus()
 
 Existing pairing tokens remain valid after a backend update unless the data
 directory is changed or the identity file is rotated.
+
+## Milestone 33 / v0.33.0 upgrade
+
+Update both backend and module to obtain the quest objective tools and incremental
+export result counts. Reload the Foundry tab after copying a development bundle
+or installing the module update. Old code already loaded in a browser can keep
+showing “files exported” even when the new backend skips unchanged files.
+
+No new environment variables or dependencies are required. The backend creates
+an export hash cache in its existing data directory; see
+[cache recovery](Campaign-Backups#incremental-campaign-codex-export). Reconnect the
+MCP client if the new quest objective tools are absent from its tool catalog.

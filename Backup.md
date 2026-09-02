@@ -8,12 +8,14 @@
 
 ## What to back up
 
-The only persistent state LoreBridge creates is the **identity file** in the
+Critical persistent state includes the **identity file** in the
 data directory (`<DATA_DIR>`). This file contains the secret used to sign and
 verify all pairing tokens.
 
-Back up the entire data directory. It is small (a single JSON file) and rarely
-changes.
+Back up the entire data directory. It also contains `cc-export-hashes.json`
+after GitHub exports. The export cache can be rebuilt: losing it causes the next
+export to rewrite files but does not invalidate pairing. Do not remove the
+identity file when resetting export hashes. See [cache recovery](Campaign-Backups#incremental-campaign-codex-export).
 
 ## Why it matters
 

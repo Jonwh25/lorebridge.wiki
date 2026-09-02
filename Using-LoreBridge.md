@@ -827,9 +827,9 @@ Export all Campaign Codex journal content to GitHub in one click.
 
 Open the **Session Command Center** → **Export CC**
 
-Exports every journal inside each "Campaign Codex - *" folder tree (Factions, Groups, Locations, NPCs, Quests, Regions, Entries) plus each page of the Session Logs journal to GitHub under `sources/campaign codex/<folder>/<subfolders>/<name>.md`. Subfolder structure is preserved — for example, `Quests/Available/`, `Quests/Completed/`, `Quests/In Progress/`. Session log pages each become their own `.md` file under `sources/campaign codex/Session Logs/`.
+Select the Campaign Codex sections to export (Factions, Groups, Locations, NPCs, Quests, Regions, Entries). Each selected folder tree is exported under its configured backup path, preserving subfolders. Session Logs use the separate **Session Logs** backup button.
 
-Files are committed in batches of 25 with per-chunk progress notifications in the Foundry notification bar. A results dialog at the end shows the per-folder file count and a link to the last commit on GitHub.
+Files are submitted in chunks of 25 with a progress dialog. The backend skips unchanged content using a persistent hash cache. Results show **X committed, Y unchanged** and per-folder counts. A link appears only if this export created a commit; stale-file deletions are reported separately, including cleanup of an empty selected folder. See [incremental export and cache recovery](Campaign-Backups#incremental-campaign-codex-export).
 
 This is useful for:
 - Keeping a human-readable mirror of your campaign world on GitHub
@@ -904,3 +904,17 @@ The import overwrites the actor's Foundry data fields with the backup version. T
 - The player must have OWNER permission on the actor
 - Only character-type actors (`type: "character"`) are listed — NPC backups are never exposed to players
 - The backend must be connected and the player's Foundry session must be authenticated (paired)
+
+## Campaign Codex quest objectives
+
+Ask an MCP assistant to read a quest's checklist, then propose additions, edits,
+completion, failure, or removal. `get_quest_objectives` retrieves the first quest
+entry's objectives and overall status. `propose_quest_objectives_update` supplies
+the full intended list for a GM-reviewed checklist diff, with individual or batch
+Approve/Reject controls. Applying changes requires **Enable AI-Proposed Writes**.
+
+Preserve unchanged objectives in the proposed array. The operation does not edit
+journal page text or change overall quest status. Rejection leaves the quest
+unchanged; approval tokens last five minutes and can be used once. See
+[Campaign Codex quest objectives](Campaign-Codex-Quest-Objectives) for the complete
+workflow and troubleshooting.

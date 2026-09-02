@@ -42,10 +42,12 @@ env: {
 }
 ```
 
-Restart the backend after adding the variables:
+For PM2, reload the existing process from its server-owned ecosystem config after
+adding variables (substitute the actual config path):
 
 ```bash
-pm2 restart lorebridge-backend
+pm2 startOrRestart <PM2_CONFIG_PATH> --only lorebridge-backend --update-env
+pm2 logs lorebridge-backend --lines 20 --nostream
 ```
 
 Verify it worked — the `/lb backup commits` command in Foundry chat should
@@ -55,7 +57,9 @@ return a list of commits (or a "no commits yet" message on a fresh repository).
 
 ## Backing up content
 
-All backup commands are typed in the Foundry chat bar. They are GM-only.
+The commands below are typed in the Foundry chat bar. The Session Command Center
+also provides per-category Markdown backup buttons and **Export CC**. They are
+GM-only; see [incremental Campaign Codex export](#incremental-campaign-codex-export).
 
 ### Scene folders
 
@@ -191,8 +195,9 @@ records — readable by any tool that supports the spec.
 
 **"GitHub backup is not configured on this backend."**
 The backend is running without the `GITHUB_TOKEN` (or other GitHub) environment
-variables. Check your pm2 ecosystem config and restart with
-`pm2 delete lorebridge-backend && pm2 start /path/to/config.cjs && pm2 save`.
+variables. Check your server-owned PM2 ecosystem config and reload it with
+`pm2 startOrRestart <PM2_CONFIG_PATH> --only lorebridge-backend --update-env`.
+Do not delete and recreate the process to refresh environment variables.
 
 **"No folder named X found in Scenes."**
 The folder name must match exactly, including capitalisation. Use the Foundry
@@ -207,3 +212,44 @@ will skip**. Rename or delete the existing scenes, then restore again.
 Run `/lb backup delete scenes <folderName>`, delete the folders from Foundry,
 do a fresh backup, and restore again. This clears any accumulated stale folder
 files from previous backup runs.
+
+## Incremental Campaign Codex export
+
+In **Session Command Center → GitHub Backups → Export CC**, select the sections
+to export. Files use the configured per-section paths and preserve subfolders.
+Session Logs have their own backup button. Requests contain at most 25 files per
+chunk; unchanged files are filtered by the backend before GitHub writes.
+
+The result dialog shows **X committed, Y unchanged** with separate per-folder
+counts. It links to the last actual commit only when a commit occurred. Stale-file
+deletion remains active for selected sections, including an empty selected folder.
+The existing GitHub path lookups for stale-file discovery still occur; hash
+comparison itself adds no GitHub API requests.
+
+The cache is `cc-export-hashes.json` under `LOREBRIDGE_DATA_DIR` (default:
+`.lorebridge` under the backend working directory). It stores hashes of content
+and repository/branch/resolved-path keys, not campaign text, filenames, or tokens.
+No new environment variables are required. Use one backend process per data
+directory/destination. All its adapter writes share a queue and maintain cache
+validity; only the lore-files endpoint skips unchanged content.
+
+Missing or malformed caches cause a full export. To recover after changing the
+GitHub files externally or resetting the branch, stop the backend, remove only
+`cc-export-hashes.json` from its configured data directory, and restart it. Do
+not remove the identity file. The next export rebuilds the cache. External edits
+are not detected automatically. A cache read/invalidation failure stops the
+request before mutation; a failed save after a successful commit may cause a
+redundant write on the next export.
+
+Reload Foundry after deploying a new module bundle. If the dialog still says
+“files exported” with a single Files column, the browser may still be running
+the old UI. The new dialog has Committed and Unchanged columns.
+
+**Verification:** export twice unchanged, then edit one journal and repeat. Expect
+all unchanged on the second run, and one committed after the edit. Check deletion
+and recreation, backend restart persistence, and the result dialog at smaller
+and larger sizes. See the [complete runbook](https://github.com/Jonwh25/lorebridge/blob/main/docs/CC_EXPORT_CACHE.md).
+
+The Markdown export is not a lossless dossier backup. Complete export to ordinary
+GM-only pages is deferred in [#260](https://github.com/Jonwh25/lorebridge/issues/260).
+Keep normal Foundry world backups for complete recovery.

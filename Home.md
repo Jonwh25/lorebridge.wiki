@@ -61,3 +61,12 @@ Foundry Virtual Tabletop world.
 - [Internal protocol](https://github.com/Jonwh25/lorebridge/blob/main/docs/LOREBRIDGE_PROTOCOL.md)
 - [Roadmap](https://github.com/Jonwh25/lorebridge/blob/main/ROADMAP.md)
 - [Contributing](https://github.com/Jonwh25/lorebridge/blob/main/CONTRIBUTING.md)
+
+## Campaign Codex workflows
+
+- [Quest objectives](Campaign-Codex-Quest-Objectives) — read checklists and review
+  AI-proposed replacements through explicit GM approval.
+- [Incremental CC export](Campaign-Backups#incremental-campaign-codex-export) — skip
+  unchanged content, interpret result counts, and recover the disk cache.
+- [NPC Dossier](Campaign-Codex-NPC-Dossier) — integration access and preserved data
+  when disabled; optional complete dossier export remains deferred backlog work.

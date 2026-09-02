@@ -210,6 +210,8 @@ your live world.
 | `get_world_summary` | World identity, game system, and document counts |
 | `search_journals` | Full-text journal search with optional `folderId`, `journalId`, and `excludeFolderIds`; results include folder context |
 | `get_journal_page` | Retrieve one journal page by ID |
+| `get_quest_objectives` | Read the first Campaign Codex quest entry's objectives, nested checklist, and overall status (GM-only) |
+| `propose_quest_objectives_update` | Propose a full objective-list replacement for GM review; applying requires Enable AI-Proposed Writes. See [quest objectives](Campaign-Codex-Quest-Objectives). |
 | `search_actors` | Search actors by name or description with optional `folderId` and `excludeFolderIds`; results include folder context |
 | `get_actor` | Identity and descriptive information for one actor |
 | `search_scenes` | Search scenes by name with optional `folderId` and `excludeFolderIds`; results include folder context |
