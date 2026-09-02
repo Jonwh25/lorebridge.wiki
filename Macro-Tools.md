@@ -4,6 +4,11 @@ GM-authored Foundry script macros can be published as MCP tools. Once
 published, AI clients discover them via `list_macro_tools` and invoke them via
 `call_macro_tool` — alongside the built-in LoreBridge tools.
 
+AI clients can also call `list_macros` to inventory every world script macro.
+That read-only result includes folder context and `isCallable`; it does not make
+an unconfigured macro executable. Both discovery tools accept an optional
+`folderId` filter.
+
 This lets you extend LoreBridge with campaign-specific or system-specific
 capabilities without modifying backend code.
 
@@ -190,6 +195,13 @@ Ask your AI client:
 
 The client calls `list_macro_tools` and shows you the names and descriptions of
 all exposed macros.
+
+To inspect all script macros, including those not configured as tools, ask:
+
+> *"List the world macros and tell me which ones are callable."*
+
+The client calls `list_macros`. Only entries with `isCallable: true` can be
+passed to `call_macro_tool`.
 
 > *"Use the random_encounter tool with location: forest and party level 6."*
 

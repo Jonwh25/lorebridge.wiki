@@ -57,6 +57,24 @@ expect.
 **Cross-reference a clue**
 > *"A player just said their character remembers hearing the name 'Argynvostholt' from someone in Vallaki. Search everything — journals, actors, scenes — and tell me what I have on it."*
 
+**Narrow a search to one folder or journal**
+> *"Search only the Vallaki actor folder for names containing 'guard'."*
+
+> *"Search this journal for references to the Amber Temple."*
+
+Journal, actor, scene, and item searches return their Foundry folder context and
+accept an optional folder ID. Journal search also accepts a journal ID, so an AI
+client can combine full-text search with a precise Foundry scope.
+
+**Find existing tables and current audio context**
+> *"Find roll tables whose name or description mentions wilderness encounters."*
+
+> *"Which playlists are currently playing, and which folders are they in?"*
+
+`search_roll_tables` discovers existing tables without rolling or changing them.
+`list_playlists` and `search_playlists` report current playback state and track
+counts but cannot play, stop, or advance audio.
+
 ---
 
 ## Player questions in Foundry
