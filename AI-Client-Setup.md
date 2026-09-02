@@ -160,6 +160,19 @@ enabled_tools = [
   "generate_roll_table",
   "list_macro_tools",
   "call_macro_tool",
+  "list_macros",
+  "search_roll_tables",
+  "list_playlists",
+  "search_playlists",
+  "generate_npc",
+  "create_actor",
+  "update_actor",
+  "generate_item",
+  "create_item",
+  "update_item",
+  "generate_encounter",
+  "create_encounter",
+  "update_scene",
 ]
 default_tools_approval_mode = "auto"
 ```
@@ -219,10 +232,23 @@ your live world.
 | `get_compendium_entry` | A specific compendium entry by pack and entry ID |
 | `propose_journal_update` | Propose a journal page content change; GM sees a preview and must approve before anything is written. Requires **Enable AI-Proposed Writes** to be on in module settings. |
 | `generate_roll_table` | Ask the AI to generate a themed roll table and propose it for creation in Foundry. GM must approve before the RollTable document is created. Requires an AI provider configured on the backend. |
-| `list_macro_tools` | List GM-authored macro tools available as MCP tools |
+| `list_macro_tools` | List GM-authored macro tools available as MCP tools; accepts optional `folderId` and `excludeFolderIds` |
 | `call_macro_tool` | Execute a GM-authored macro tool by name |
+| `list_macros` | List all world script macros with folder context and `isCallable` flag; accepts optional `folderId` |
+| `search_roll_tables` | Search world roll tables by name or description with folder, visibility, and result-limit filters |
+| `list_playlists` | List all world playlists with playback state and track counts |
+| `search_playlists` | Search world playlists by name |
 | `check_campaign_health` | Scan campaign documents for broken UUID links, missing targets, and empty stubs |
 | `audit_campaign_consistency` | Identify contradictions, timeline gaps, and naming inconsistencies with source citations |
+| `generate_npc` | Generate a complete D&D 5e NPC stat block from a natural-language description; read-only preview, no write |
+| `create_actor` | Create a new actor in Foundry from a stat block; routes through GM approval dialog. Requires **Enable AI-Proposed Writes**. |
+| `update_actor` | Propose targeted field edits to an existing actor by UUID; routes through GM approval dialog. Requires **Enable AI-Proposed Writes**. |
+| `generate_item` | Generate a D&D 5e item stat block (weapon, spell, feat, consumable, equipment, loot, tool, background, race, container, class, subclass) from a natural-language prompt; read-only preview |
+| `create_item` | Create a new item in Foundry from a stat block, optionally placed in an actor's inventory; routes through GM approval dialog. Requires **Enable AI-Proposed Writes**. |
+| `update_item` | Propose targeted field edits to an existing item by UUID; routes through GM approval dialog. Requires **Enable AI-Proposed Writes**. |
+| `generate_encounter` | Generate a balanced encounter preview — combatants, XP budget, difficulty rating, zone placement hints, and tactical notes — from a natural-language prompt; read-only |
+| `create_encounter` | Place a generated encounter onto a scene: resolve actors, place tokens with zone mapping, register combatants, optionally start combat. Routes through GM approval dialog. Requires **Enable AI-Proposed Writes**. |
+| `update_scene` | Propose edits to supported scene fields (name, grid, fog, lighting, environment); routes through GM approval dialog. Requires **Enable AI-Proposed Writes**. |
 
 All read tools accept an optional `mode` parameter (`"gm"` or `"player"`). In
 player mode, results are filtered to documents with Observer or higher

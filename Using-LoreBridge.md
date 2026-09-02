@@ -175,6 +175,70 @@ to ten.
 
 ---
 
+## External world building (v0.32.0+)
+
+Build complete NPCs, items, and encounters from your AI client and push them into Foundry through the standard GM approval flow — without opening the Foundry UI.
+
+All write operations require **Enable AI-Proposed Writes** to be on in module settings and route through a single-use GM approval dialog.
+
+### Generate and create an NPC
+
+```
+"Generate a vampire spawn named Esmeralda — charismatic but predatory, CR 5. Create her as a Foundry actor."
+```
+
+The AI calls `generate_npc` to produce a D&D 5e stat block (ability scores, AC, HP, speed, skills, traits, actions), then `create_actor` to send it to Foundry. A preview dialog appears in Foundry; the GM clicks **Approve** to create the actor.
+
+To update an existing actor:
+
+```
+"Update the actor Esmeralda — change her HP to 82 and add the Misty Escape trait."
+```
+
+### Generate and create an item
+
+`generate_item` supports 12 D&D 5e item types: weapon, spell, feat, consumable, equipment, loot, tool, background, race, container, class, and subclass.
+
+```
+"Generate a cursed longsword called the Blade of Sorrow — a +1 weapon that deals an extra 1d6 necrotic damage and can't be dropped."
+
+"Create a Haunted Noble background for D&D 5e with Arcana and History proficiencies."
+
+"Generate a Lycanthrope subclass for the Druid class."
+```
+
+Add `actorId` to place the item directly in a character's inventory:
+
+```
+"Generate a potion of healing and add it to Thalindra's inventory."
+```
+
+### Generate and create an encounter
+
+```
+"Build a Hard encounter for a level 5 party of 4 in a swamp. Include undead and use the Mire scene."
+```
+
+The AI calls `generate_encounter` for a preview — combatants, quantities, XP budget, difficulty rating, zone placement hints, and tactical notes. After GM review, `create_encounter` places tokens on the scene, registers combatants, and optionally starts combat.
+
+### Edit a scene
+
+```
+"Update the Mire scene — change the grid size to 100 and enable fog exploration."
+```
+
+`update_scene` generates a JSON diff for supported fields (name, nav visibility, grid type/size/units, fog exploration, global illumination, environment description) and shows a preview before applying the change.
+
+### Scope searches with excludeFolderIds
+
+All MCP search tools (`search_journals`, `search_actors`, `search_scenes`, `search_items`, `search_roll_tables`, `search_campaign`, `list_macro_tools`, `list_macros`) accept an optional `excludeFolderIds` array. Documents in those folders are omitted from results — useful for keeping archive or trash folders out of AI context.
+
+```
+"Search my journals for the Amber Temple — exclude the Archive folder."
+```
+
+---
+
 ## Custom macro tools
 
 If your GM has set up custom LoreBridge macro tools, you can ask the AI to use
