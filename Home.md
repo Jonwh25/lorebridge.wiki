@@ -47,7 +47,8 @@ Foundry Virtual Tabletop world.
 - [Updating LoreBridge](Updating)
 - [Backup and recovery](Backup) — protecting the LoreBridge identity file and tokens
 - [Uninstalling](Uninstalling)
-- [Troubleshooting](Troubleshooting)
+- [Troubleshooting](Troubleshooting) — run the GM-only system diagnostics and
+  resolve backend, pairing, adapter, provider, or GitHub backup problems
 
 ## Developer documentation
 

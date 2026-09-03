@@ -1,5 +1,28 @@
 # Troubleshooting
 
+## Run LoreBridge diagnostics first
+
+As a GM, open **Game Settings → Module Settings → Open LoreBridge Settings →
+Diagnostics**, then select **Run diagnostics**. The view checks:
+
+- LoreBridge and Foundry versions
+- GM authorization
+- backend reachability and version
+- this browser's pairing state
+- the Foundry adapter connection
+- whether the AI provider and GitHub backup are configured on the backend
+
+Passed, failed, disabled, and not-configured results are shown separately. Failed
+checks include a concise next action. Diagnostics are read-only and use current
+LoreBridge state; they do not restart services, change settings, re-pair the
+browser, or make new provider or GitHub access checks.
+
+Select **Copy diagnostics** when sharing results. The bounded summary contains
+only the check time, LoreBridge and Foundry versions, states, and safe error
+codes. It excludes credentials, configured URLs, backend and adapter identifiers,
+repository details, runtime error text, and campaign content. Review the pasted
+summary before sharing it, especially if you add your own notes.
+
 ## Health check returns 404
 
 The reverse proxy is not routing `/lorebridge-api` to the backend.
