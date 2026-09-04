@@ -175,6 +175,9 @@ enabled_tools = [
   "generate_encounter",
   "create_encounter",
   "update_scene",
+  "get_item",
+  "list_folders",
+  "browse_folder",
 ]
 default_tools_approval_mode = "auto"
 ```
@@ -213,7 +216,7 @@ your live world.
 | `get_quest_objectives` | Read the first Campaign Codex quest entry's objectives, nested checklist, and overall status (GM-only) |
 | `propose_quest_objectives_update` | Propose a full objective-list replacement for GM review; applying requires Enable AI-Proposed Writes. See [quest objectives](Campaign-Codex-Quest-Objectives). |
 | `search_actors` | Search actors by name or description with optional `folderId` and `excludeFolderIds`; results include folder context |
-| `get_actor` | Identity and descriptive information for one actor |
+| `get_actor` | Identity, descriptive information, and bounded D&D 5e mechanical state for one actor: AC (value and breakdown), HP (current/max/temp), six ability scores and modifiers, movement speeds, passive perception, senses, spell slots by level with used/remaining counts, limited-use resources, active conditions, and exhaustion level |
 | `search_scenes` | Search scenes by name with optional `folderId` and `excludeFolderIds`; results include folder context |
 | `get_scene` | One scene with linked journal, map notes, and placed tokens |
 | `get_active_scene` | The scene currently viewed by the GM |
@@ -233,7 +236,7 @@ your live world.
 | `get_session_log` | Full text of one session log page |
 | `list_compendiums` | Available compendium packs with document type and entry count |
 | `search_compendium` | Search compendium indexes by entry name |
-| `get_compendium_entry` | A specific compendium entry by pack and entry ID |
+| `get_compendium_entry` | A specific compendium entry by pack and entry ID; performs a full async document load for Item, Actor, JournalEntry, and JournalEntryPage entries so the result contains the same bounded field sets as their world counterparts |
 | `propose_journal_update` | Propose a journal page content change; GM sees a preview and must approve before anything is written. Requires **Enable AI-Proposed Writes** to be on in module settings. |
 | `generate_roll_table` | Ask the AI to generate a themed roll table and propose it for creation in Foundry. GM must approve before the RollTable document is created. Requires an AI provider configured on the backend. |
 | `search_roll_tables` | Search existing world roll tables by name or description with optional folder and visibility filters |
@@ -253,6 +256,9 @@ your live world.
 | `generate_encounter` | Generate a balanced encounter preview — combatants, XP budget, difficulty rating, zone placement hints, and tactical notes — from a natural-language prompt; read-only |
 | `create_encounter` | Place a generated encounter onto a scene: resolve actors, place tokens with zone mapping, register combatants, optionally start combat. Routes through GM approval dialog. Requires **Enable AI-Proposed Writes**. |
 | `update_scene` | Propose edits to supported scene fields (name, grid, fog, lighting, environment); routes through GM approval dialog. Requires **Enable AI-Proposed Writes**. |
+| `get_item` | Retrieve one world item by ID with full bounded D&D 5e mechanical data: weapon properties, damage dice, range, and attack bonus; spell school, level, casting time, range, components, duration, concentration, and ritual flag; feat, feature, and consumable descriptions; container capacity; background and race features; equipment armor class |
+| `list_folders` | Return the flat folder tree for a Foundry document type (Actor, Item, JournalEntry, Scene, Macro, RollTable, Playlist) with each folder's ID, name, depth, parent ID, and document count |
+| `browse_folder` | Return immediate child folders and bounded document summaries at a given folder ID, or at the root when no folder is specified; enables step-by-step navigation without scanning the entire collection |
 
 Read tools that expose visibility-sensitive Foundry documents accept an optional
 `mode` parameter (`"gm"` or `"player"`). In player mode, results are filtered

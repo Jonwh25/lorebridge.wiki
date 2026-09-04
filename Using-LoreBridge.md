@@ -48,6 +48,16 @@ expect.
 **NPC details on the fly**
 > *"Remind me who Ismark Kolyanovich is. Relationship to Ireena, personality, what he's asked the players to do."*
 
+**Check a character's current mechanical state**
+> *"What's Ireena's current HP and AC? Does she have any conditions right now?"*
+
+> *"How many spell slots does Rictavio have left? What movement speeds does he have?"*
+
+`get_actor` returns a normalized mechanical snapshot: AC with breakdown, current
+and max HP, all six ability scores and modifiers, movement speeds, passive
+perception, senses, spell slots by level with used/remaining counts, limited-use
+feature and item resources, active conditions, and exhaustion level.
+
 **Scene context**
 > *"What's currently active in the Amber Temple scene? Any notes I've pinned to the map?"*
 
@@ -65,6 +75,34 @@ expect.
 Journal, actor, scene, and item searches return their Foundry folder context and
 accept an optional folder ID. Journal search also accepts a journal ID, so an AI
 client can combine full-text search with a precise Foundry scope.
+
+**Navigate folders before searching**
+> *"Show me the top-level actor folders in my world so I can pick one to search."*
+
+> *"Browse the NPCs folder and show me what actors are inside it."*
+
+`list_folders` returns the complete folder tree for a document type — IDs,
+names, depths, parent IDs, and document counts — so you can identify a folder
+ID for scoped searches or `browse_folder`. `browse_folder` returns child folders
+and document summaries at a given folder, or at the root when no folder is
+specified, enabling step-by-step navigation without scanning the full collection.
+
+**Retrieve a world item's full stats**
+> *"What are the full stats for the Flame Tongue longsword in my world?"*
+
+> *"What spell components and casting time does the Fireball item entry have?"*
+
+`get_item` returns bounded D&D 5e mechanical data for a world item — weapon
+damage, properties, and range; spell school, level, and components; feat and
+feature text; equipment AC; consumable effects; and more. Use `search_items` to
+find the ID first, then `get_item` for the full entry.
+
+**Look up a compendium entry's full content**
+> *"Get the full text and stats for the Beholder entry in the Monster Manual compendium."*
+
+`get_compendium_entry` now performs a full document load, so Item, Actor,
+JournalEntry, and JournalEntryPage compendium entries return the same bounded
+field sets as their world counterparts rather than truncated index data.
 
 **Find existing tables and current audio context**
 > *"Find roll tables whose name or description mentions wilderness encounters."*
