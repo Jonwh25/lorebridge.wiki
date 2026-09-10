@@ -180,6 +180,65 @@ pulled (`ollama list`).
 
 ---
 
+## ElevenLabs (TTS / voice)
+
+ElevenLabs provides text-to-speech for NPC `@mention` responses, the AI Combat
+Narrator, and per-NPC voice profiles. It is independent of the AI text provider
+— you can use any text provider alongside ElevenLabs.
+
+### Requirements
+
+The ElevenLabs **Starter plan** or higher is required for API voice access. The
+free tier does not expose the voices API.
+
+### Get an API key
+
+Sign in at [elevenlabs.io](https://elevenlabs.io), navigate to **Profile →
+API Keys**, and create a new key.
+
+### Configure
+
+Add `ELEVENLABS_API_KEY` to your PM2 ecosystem config:
+
+```javascript
+env: {
+  LOREBRIDGE_PAIRING_ENABLED: "true",
+  ANTHROPIC_API_KEY: "sk-ant-your-key-here",
+  ELEVENLABS_API_KEY: "your-elevenlabs-key-here"
+}
+```
+
+Restart the backend after changing environment variables:
+
+```bash
+pm2 restart lorebridge-backend
+pm2 save
+```
+
+### Verify
+
+`GET /v1` capabilities will include `"tts"` when ElevenLabs is configured:
+
+```bash
+curl -s https://<YOUR_DOMAIN>/lorebridge-api/v1 \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+```
+
+The `"tts"` entry in the `capabilities` array confirms the key is set. Voice
+lists in the NPC Workspace and Combat Settings will populate from ElevenLabs.
+
+### Assign voices
+
+- **Per-NPC voice**: open the NPC Workspace for any actor → **Voice & AI** sidebar
+  section → choose a voice from the dropdown → **Save**.
+- **AI Combat Narrator voice**: open **LoreBridge Settings → Combat** → choose a
+  **Narrator Voice**.
+
+The ElevenLabs voice list is cached with a 5-minute TTL. Newly created voices
+appear within five minutes without restarting the backend.
+
+---
+
 ## Security notes
 
 - Provider credentials are read once at startup and held in memory — they are

@@ -159,6 +159,52 @@ are consistent with what your players see at the table.
 
 ---
 
+## AI Combat Narrator
+
+The Combat Narrator generates a short dramatic sentence whenever a meaningful
+hit, critical, or killing blow lands during active combat. It fires automatically
+from Foundry's actor update hook — no chat commands needed.
+
+### Enable and configure
+
+Open **LoreBridge Settings → Combat**. Three dropdowns control the narrator:
+
+| Setting | Options |
+| --- | --- |
+| **Mode** | Off / NPCs Only / All Combatants |
+| **Style** | Dramatic / Gritty / Humorous / Heroic / Gothic Horror |
+| **Narrator Voice** | Any ElevenLabs voice, or Off for text-only |
+
+All settings take effect immediately — no Foundry reload required.
+
+**Gothic Horror** style is tuned for dark, dread-filled campaigns like Curse of
+Strahd, producing prose steeped in the macabre and ancient evil.
+
+### How it works
+
+- **Hits and crits**: a short flavor sentence appears in chat inside a styled
+  dark-red card.
+- **Killing blows**: a distinct sentence with a finality tone is generated when
+  the target drops to 0 HP.
+- **Healing and zero-damage events** are silently skipped.
+- **Player-owned PCs** are referred to by first name only ("Syrren", not "Syrren
+  Dark"). NPCs use their full name ("Gibbering Mouther").
+- **TTS**: when a Narrator Voice is chosen, the sentence is spoken aloud via
+  ElevenLabs using that voice. Requires `ELEVENLABS_API_KEY` on the backend and
+  the Starter plan (not the free tier).
+
+### Per-NPC voice profiles
+
+Each NPC can have its own dedicated ElevenLabs voice for read-aloud and TTS
+responses. Assign a voice from the **NPC Workspace → Voice & AI** sidebar
+section. The assigned voice is used whenever that NPC speaks via `@mention`
+chat triggers. If no voice is assigned, TTS falls back to the world-level default.
+
+The Combat Narrator uses its own **Narrator Voice** setting rather than the
+attacker's NPC voice.
+
+---
+
 ## Generating content
 
 LoreBridge can ask the AI to write new content using your world as context. The
