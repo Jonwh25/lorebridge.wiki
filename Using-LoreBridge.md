@@ -862,8 +862,9 @@ The checklist runs these steps in sequence and shows a per-step result summary:
 2. **NPC Encounter Tracker** — appends every newly mentioned NPC to `encountered_npcs.json`. Existing entries are never removed.
 3. **Quest Status Tracker** — updates `quest_status_summary.json` with per-quest status (`available`, `in_progress`, `completed`, `failed`) extracted from session log content. Status is never regressed by a later tracker run.
 4. **Region Visit Tracker** — appends newly visited regions to `region_visits.json` with `visited`, `sessions`, and `firstSeen` fields.
-5. **Player Permissions Sync** — bulk sets Foundry **Observer** permission (`ownership.default = 2`) on all Campaign Codex journals matching entries in the tracker files. NPCs and regions always sync; quests with `available` status are excluded. Missing-journal names are reported without failing the sync.
-6. **GitHub Backup All** — commits all LoreBridge tracker JSON files and every Foundry macro to GitHub in a single authenticated commit.
+5. **Campaign Timeline** — extracts major story events from the latest session log and merges them into `campaign_timeline.json`. A preview dialog shows detected events (type, title, description) before anything is written. Eight event types are recognised: NPC Death, Quest Complete, Quest Start, Faction Shift, Location Discovered, Major Decision, Item Acquired, Notable Combat.
+6. **Player Permissions Sync** — bulk sets Foundry **Observer** permission (`ownership.default = 2`) on all Campaign Codex journals matching entries in the tracker files. NPCs and regions always sync; quests with `available` status are excluded. Missing-journal names are reported without failing the sync.
+7. **GitHub Backup All** — commits all LoreBridge tracker JSON files and every Foundry macro to GitHub in a single authenticated commit.
 
 Each step shows its result (or error) inline so you can see exactly what changed.
 
@@ -877,6 +878,8 @@ Each tracker and utility is also available as a standalone button in the **Sessi
 | Encounters | Append newly mentioned NPCs to the encounter list |
 | Quest Status | Sync quest statuses from session log content |
 | Region Visits | Append newly visited regions |
+| Timeline | Extract major story events and merge into `campaign_timeline.json` |
+| View Timeline | Open the Campaign Timeline viewer (filterable by event type) |
 | Sync Permissions | Bulk-set Observer on all tracked Campaign Codex journals |
 | Match Portraits | Fuzzy-match existing artwork to NPC journals by name |
 | Backup All | Commit tracker JSON files and macros to GitHub |
@@ -896,6 +899,29 @@ LoreBridge scans the `Data/portraits/` directory (configurable in LoreBridge Set
 - **Unmatched** — NPC journals without a candidate portrait
 
 Click **Apply** to set the portrait field on all matched NPC journals. Close matches are shown but not applied unless you approve them individually.
+
+### Campaign Timeline
+
+Build and browse a chronological log of major story events across all sessions.
+
+Open the **Session Command Center** → **Session Trackers** → **Timeline** row
+
+- **All** — processes every session log page from oldest to newest and extracts major events. A progress notification appears as pages are processed. When complete, a preview dialog lists all detected events for GM review before anything is written.
+- **Latest** — processes only the most recent session log page and shows a preview dialog.
+- **View Timeline** — opens the Campaign Timeline viewer: a scrollable list of colour-coded event cards ordered chronologically. Use the **Filter by type** dropdown to narrow the view to a specific event type (NPC Death, Quest Complete, Quest Start, Faction Shift, Location Discovered, Major Decision, Item Acquired, Notable Combat).
+
+Timeline data is stored in `campaign_timeline.json` inside your configured lore folder and is committed to GitHub as part of the existing backup flow. The file is created on the first approved extraction; opening the viewer before any extraction shows a help message.
+
+Each timeline event records:
+- **Type** — one of the eight event categories
+- **Title** — a short label for the event
+- **Description** — a one-sentence summary
+- **Session** — the session number the event occurred in
+- **In-world date** — extracted from the log if the GM notes calendar dates (free text)
+- **Actors** — NPC or PC names involved (when mentioned in the log)
+- **Location** — the place where the event occurred (when mentioned)
+
+Events are deduplicated by session number and title on each extraction run, so running Latest multiple times for the same session does not add duplicates.
 
 ### CC Baseline
 
