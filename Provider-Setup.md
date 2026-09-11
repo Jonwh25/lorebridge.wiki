@@ -239,6 +239,57 @@ appear within five minutes without restarting the backend.
 
 ---
 
+## Embedding providers (semantic search)
+
+Semantic search (`search_campaign_semantic`) requires an embedding provider
+separate from the text-generation provider. The same Ollama instance used for
+text generation can supply embeddings; no additional service is needed.
+
+### Ollama (recommended — local, no API key)
+
+Pull the recommended embedding model once:
+
+```bash
+ollama pull nomic-embed-text
+```
+
+`nomic-embed-text` produces 768-dimensional embeddings and is optimized for
+retrieval on narrative text. It requires approximately 500 MB of RAM and works
+on CPU without a GPU.
+
+No additional environment variable is needed beyond `OLLAMA_BASE_URL`. When
+`OLLAMA_BASE_URL` is set, LoreBridge automatically uses Ollama's
+`/api/embeddings` endpoint.
+
+### OpenAI / compatible
+
+When `OPENAI_API_KEY` is set (and Ollama is not configured), LoreBridge uses
+`/v1/embeddings` with `text-embedding-ada-002` by default. Override with
+`OPENAI_EMBEDDING_MODEL`:
+
+```javascript
+env: {
+  OPENAI_API_KEY: "sk-your-key-here",
+  OPENAI_EMBEDDING_MODEL: "text-embedding-3-small"
+}
+```
+
+### Building the index
+
+Once a provider is configured, call `rebuild_semantic_index` from any MCP
+client with the Foundry world open. Use `incremental: true` after the initial
+build to re-embed only changed documents:
+
+```
+rebuild_semantic_index()                   // full rebuild
+rebuild_semantic_index(incremental: true)  // re-embed only changed docs
+```
+
+See [Local-First Hybrid Search](Local-First-Hybrid-Search) for detailed
+indexing and querying instructions.
+
+---
+
 ## Security notes
 
 - Provider credentials are read once at startup and held in memory — they are

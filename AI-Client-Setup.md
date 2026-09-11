@@ -178,6 +178,8 @@ enabled_tools = [
   "get_item",
   "list_folders",
   "browse_folder",
+  "search_campaign_semantic",
+  "rebuild_semantic_index",
 ]
 default_tools_approval_mode = "auto"
 ```
@@ -229,6 +231,8 @@ your live world.
 | `search_assets` | Filename search across configured Foundry asset directories |
 | `resolve_uuid` | Resolve any Foundry UUID to a normalized document |
 | `search_campaign` | Cross-type search across actors, journals, and scenes; accepts `folderId` and `excludeFolderIds` |
+| `search_campaign_semantic` | Vector/embedding natural-language search across journals, actors, and session logs; returns cosine-similarity scores. Requires an embedding provider configured on the backend and a built semantic index. See [Local-First Hybrid Search](Local-First-Hybrid-Search). |
+| `rebuild_semantic_index` | Build or refresh the semantic embedding index in the background. Pass `incremental: true` to re-embed only changed documents (hash-based, ~1–2 s for a single document). Requires an embedding provider. |
 | `get_related_documents` | Documents directly related to a UUID, one hop away |
 | `search_items` | Search world items by name or description with optional `folderId` and `excludeFolderIds`; results include folder context |
 | `get_actor_inventory` | All items carried by a named actor |

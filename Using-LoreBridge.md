@@ -76,6 +76,25 @@ Journal, actor, scene, and item searches return their Foundry folder context and
 accept an optional folder ID. Journal search also accepts a journal ID, so an AI
 client can combine full-text search with a precise Foundry scope.
 
+**Semantic natural-language search (requires embedding provider)**
+> *"Which NPCs are described as being afraid of fire?"*
+
+> *"What locations are connected to the amber vaults?"*
+
+> *"Find everything in my campaign about betrayal and broken oaths."*
+
+When an embedding provider is configured and the index is built, `search_campaign_semantic`
+answers these conceptual queries even when the exact words "afraid of fire"
+or "amber vaults" do not appear verbatim in the source. Results include
+similarity scores; scores above 0.60 are generally relevant.
+
+To build or update the index:
+> *"Rebuild the semantic index."*
+
+> *"Run an incremental semantic index update."*
+
+See [Local-First Hybrid Search](Local-First-Hybrid-Search) for setup instructions.
+
 **Navigate folders before searching**
 > *"Show me the top-level actor folders in my world so I can pick one to search."*
 
