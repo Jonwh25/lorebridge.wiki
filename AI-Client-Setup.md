@@ -180,6 +180,10 @@ enabled_tools = [
   "browse_folder",
   "search_campaign_semantic",
   "rebuild_semantic_index",
+  "generate_npc_dossier_roleplay",
+  "generate_npc_dossier_overview",
+  "generate_npc_dossier_knowledge",
+  "generate_faction",
 ]
 default_tools_approval_mode = "auto"
 ```
@@ -263,6 +267,10 @@ your live world.
 | `get_item` | Retrieve one world item by ID with full bounded D&D 5e mechanical data: weapon properties, damage dice, range, and attack bonus; spell school, level, casting time, range, components, duration, concentration, and ritual flag; feat, feature, and consumable descriptions; container capacity; background and race features; equipment armor class |
 | `list_folders` | Return the flat folder tree for a Foundry document type (Actor, Item, JournalEntry, Scene, Macro, RollTable, Playlist) with each folder's ID, name, depth, parent ID, and document count |
 | `browse_folder` | Return immediate child folders and bounded document summaries at a given folder ID, or at the root when no folder is specified; enables step-by-step navigation without scanning the entire collection |
+| `generate_npc_dossier_roleplay` | Generate AI content for the Campaign Codex NPC Dossier Roleplaying tab (tagline, first impression, voice patterns, conversational approach, at-the-table tips, goals); routes through GM approval before writing. Requires an AI provider and Enable AI-Proposed Writes. |
+| `generate_npc_dossier_overview` | Generate AI content for the Campaign Codex NPC Dossier Overview tab (profile tagline, summary bullets, relationships, secrets, player knowledge summary); routes through GM approval before writing. Requires an AI provider and Enable AI-Proposed Writes. |
+| `generate_npc_dossier_knowledge` | Generate AI content for the Campaign Codex NPC Dossier Knowledge tab (conditional information, Q&A pairs, knowledge topics, knowledge limits); routes through GM approval before writing. Requires an AI provider and Enable AI-Proposed Writes. |
+| `generate_faction` | Generate AI content for a Campaign Codex Group/Faction journal (overview page HTML, goals, history, structure, reputation, secrets, adventure hooks); validates the journal is a CC Group type; routes through GM approval. Requires an AI provider and Enable AI-Proposed Writes. |
 
 Read tools that expose visibility-sensitive Foundry documents accept an optional
 `mode` parameter (`"gm"` or `"player"`). In player mode, results are filtered

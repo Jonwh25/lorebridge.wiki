@@ -69,5 +69,5 @@ Foundry Virtual Tabletop world.
   AI-proposed replacements through explicit GM approval.
 - [Incremental CC export](Campaign-Backups#incremental-campaign-codex-export) — skip
   unchanged content, interpret result counts, and recover the disk cache.
-- [NPC Dossier](Campaign-Codex-NPC-Dossier) — integration access and preserved data
-  when disabled; optional complete dossier export remains deferred backlog work.
+- [NPC Dossier](Campaign-Codex-NPC-Dossier) — integration access, AI generation for
+  all three dossier tabs and factions, preserved data when disabled.

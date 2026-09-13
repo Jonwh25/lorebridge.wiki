@@ -49,6 +49,46 @@ Changing this setting triggers a reload dialog. You must reload Foundry for the 
 
 Complete export to ordinary GM-only journal pages is deferred backlog work ([#260](https://github.com/Jonwh25/lorebridge/issues/260)), not a delivered feature. Its future scope preserves original flags and excludes deletion and re-import. Re-enable the integration to recover widget access. GitHub Markdown export does not include every dossier field and is not a lossless dossier backup.
 
+## AI generation for dossier tabs
+
+LoreBridge v0.41.0 added three MCP tools that generate dossier content from an
+AI client without opening the Foundry UI:
+
+| Tool | Tab populated | Fields written |
+|------|--------------|----------------|
+| `generate_npc_dossier_roleplay` | LB: NPC Roleplaying | Tagline, first impression, voice/speech patterns, conversational approach, at-the-table tips, character goals |
+| `generate_npc_dossier_overview` | LB: NPC Profile | Profile tagline, summary bullet points, NPC relationships (referencing other CC entries by name), secrets, player-visible knowledge summary |
+| `generate_npc_dossier_knowledge` | LB: NPC Knowledge | Conditional information, Q&A pairs, knowledge topics, knowledge limits |
+
+Each tool reads the target NPC's existing data — linked actor `npcProfile` fields,
+dossier identity fields (race, class/occupation), and any already-saved dossier
+content — through the `getNpcDossierContext` capability, then sends that context
+to the configured AI provider and proposes the generated content for GM approval
+through the standard write-registry dialog in Foundry before anything is saved.
+
+**Requirements for AI generation:**
+
+- An AI provider configured on the LoreBridge backend (see [Provider Setup](Provider-Setup))
+- **Enable AI-Proposed Writes** turned on in LoreBridge Settings → Features
+- The target journal must be a Campaign Codex NPC journal (`type === "npc"`)
+
+**Usage example (from Claude or another MCP client):**
+
+> "Fill in Ismark Kolyanovich's NPC Dossier roleplaying tab based on what you know about him."
+
+The tool resolves the NPC, generates content grounded in the CC journal and
+linked actor data, and opens the GM approval dialog in the Foundry browser.
+The GM reviews each field, edits freely, and clicks Approve to write the flag.
+
+## AI generation for factions
+
+`generate_faction` generates content for Campaign Codex Group journals:
+overview page HTML, goals, history, structure/hierarchy, reputation, secrets,
+and adventure hooks. It validates that the target journal is a CC Group type
+before generating, and routes through the same GM approval dialog.
+
+> "Generate an overview for the Tser Pool Vistani faction based on my journals."
+
 ## How LoreBridge uses dossier data
 
 When a GM queries or generates NPC context (roleplay, profile generation, `/lb npc`, `@NPC` mention responses), LoreBridge checks for a dossier flag on the relevant Campaign Codex journal. When present, dossier data takes precedence over the legacy LoreBridge NPC Profile for that NPC. The context is bounded and source-attributed as with all LoreBridge retrieval.
