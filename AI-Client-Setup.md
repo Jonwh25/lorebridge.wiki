@@ -184,6 +184,7 @@ enabled_tools = [
   "generate_npc_dossier_overview",
   "generate_npc_dossier_knowledge",
   "generate_faction",
+  "manage_campaign_codex",
 ]
 default_tools_approval_mode = "auto"
 ```
@@ -221,6 +222,7 @@ your live world.
 | `get_journal_page` | Retrieve one journal page by ID |
 | `get_quest_objectives` | Read the first Campaign Codex quest entry's objectives, nested checklist, and overall status (GM-only) |
 | `propose_quest_objectives_update` | Propose a full objective-list replacement for GM review; applying requires Enable AI-Proposed Writes. See [quest objectives](Campaign-Codex-Quest-Objectives). |
+| `manage_campaign_codex` | Preview one Campaign Codex folder, record, Location-to-Region relationship, or Location marker operation and send it to Foundry for GM approval. Requires Campaign Codex and **Enable AI-Proposed Writes**. See [Campaign Codex document management](Campaign-Codex-Document-Management). |
 | `search_actors` | Search actors by name or description with optional `folderId` and `excludeFolderIds`; results include folder context |
 | `get_actor` | Identity, descriptive information, and bounded D&D 5e mechanical state for one actor: AC (value and breakdown), HP (current/max/temp), six ability scores and modifiers, movement speeds, passive perception, senses, spell slots by level with used/remaining counts, limited-use resources, active conditions, and exhaustion level |
 | `search_scenes` | Search scenes by name with optional `folderId` and `excludeFolderIds`; results include folder context |

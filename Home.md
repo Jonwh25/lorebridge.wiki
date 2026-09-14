@@ -8,6 +8,7 @@ Foundry Virtual Tabletop world.
 
 - [Using LoreBridge with your AI](Using-LoreBridge) — example prompts for session prep, mid-session lookups, content generation, dice rolling, and journal updates
 - [Campaign Codex NPC Dossier](Campaign-Codex-NPC-Dossier) — optional integration that adds four structured NPC Dossier tabs to Campaign Codex NPC journals
+- [Campaign Codex document management](Campaign-Codex-Document-Management) — preview and approve folder, record, relationship, and map-marker changes from an MCP client
 - [Player Lore Assistant](Player-Lore-Assistant) — safely publish selected journals for player questions in Foundry chat
 - [Local-first hybrid search](Local-First-Hybrid-Search) — Spotlight requirements, search behavior, safety boundaries, and troubleshooting
 - [Controlled combat writes](Controlled-Combat-Writes) — opt-in next-turn, initiative, and end-combat proposals with GM approval and stale-state checks
@@ -71,3 +72,5 @@ Foundry Virtual Tabletop world.
   unchanged content, interpret result counts, and recover the disk cache.
 - [NPC Dossier](Campaign-Codex-NPC-Dossier) — integration access, AI generation for
   all three dossier tabs and factions, preserved data when disabled.
+- [Campaign Codex document management](Campaign-Codex-Document-Management) — GM-approved
+  Campaign Codex organization and Location map-marker operations from an MCP client.

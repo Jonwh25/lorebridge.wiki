@@ -178,6 +178,26 @@ are consistent with what your players see at the table.
 
 ---
 
+## Campaign Codex document management
+
+**Organize Campaign Codex records safely**
+
+> *"Rename the Village of Barovia Location to Old Village of Barovia and explain that this matches my campaign notes."*
+
+> *"Move this Campaign Codex journal into the Vallaki folder. Preview it for my approval first."*
+
+> *"Link the Blood on the Vine Tavern Location to the Village of Barovia Region."*
+
+`manage_campaign_codex` previews one operation and sends it to a GM-only
+approval window in Foundry. The window shows the before/after result, rationale,
+and clear Approve Once or Reject actions. Each proposal expires after five
+minutes and is invalidated if the affected Foundry state changes before approval.
+
+See [Campaign Codex document management](Campaign-Codex-Document-Management) for
+the supported operations and requirements.
+
+---
+
 ## AI Combat Narrator
 
 The Combat Narrator generates a short dramatic sentence whenever a meaningful
