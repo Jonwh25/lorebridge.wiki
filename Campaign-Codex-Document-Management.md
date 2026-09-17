@@ -19,6 +19,7 @@ Reconnect the MCP client after updating so it refreshes the available tool list.
 | --- | --- |
 | `create_folder` | Create one JournalEntry folder at the root or inside a selected JournalEntry folder |
 | `rename_folder` | Rename one JournalEntry folder |
+| `delete_folder` | Delete one JournalEntry folder; child journals are moved to the root before the folder is removed |
 | `rename_record` | Rename one Campaign Codex JournalEntry record |
 | `move_record` | Move one Campaign Codex JournalEntry record into a JournalEntry folder or to the root |
 | `update_relationship` | Link one Campaign Codex Location to one Campaign Codex Region |
@@ -55,6 +56,9 @@ after five minutes. Rejection and expiry leave the world unchanged.
 
 > "Link the Blood on the Vine Tavern Location to the Village of Barovia Region.
 > Show the GM the before/after preview."
+
+> "Delete the empty 'LoreBridge Test' folder. Its contents should be moved to
+> the top level and the folder removed."
 
 ## Limits and troubleshooting
 
